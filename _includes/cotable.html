@@ -1,0 +1,11 @@
+{%- comment -%} Problems tagged for one company in _data/problems.yml: {% include cotable.html co="google" %}
+Same row markup as ladder.html, so ticks stay in sync with the ladders and the Problem Bank. {%- endcomment -%}
+{%- assign lv = "e,m,h" | split: "," -%}
+<table class="ladder">
+<thead><tr><th class="ck" title="Solved">✓</th><th>#</th><th>Problem</th><th>Level</th><th>Pattern · chapter</th></tr></thead>
+<tbody>
+{%- for d in lv -%}{%- for r in site.data.problems -%}{%- if r.d == d and r.co contains include.co -%}{%- assign pat = site.data.patterns | where: "id", r.pat | first %}
+<tr data-id="lc{{ r.n }}"><td class="ck"><input type="checkbox" aria-label="Mark {{ r.t | escape }} solved"></td><td class="num">{{ r.n }}</td><td><a href="https://leetcode.com/problems/{{ r.s }}/" rel="noopener">{{ r.t }}</a></td><td><span class="d {{ r.d }}">{{ r.d | upcase }}</span></td><td><a href="{{ '/' | append: pat.ch | append: '.html' | relative_url }}">{{ pat.n }}</a></td></tr>
+{%- endif -%}{%- endfor -%}{%- endfor %}
+</tbody>
+</table>

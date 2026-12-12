@@ -622,3 +622,10 @@ table.ladder tr.solved td:not(.ck) { opacity: .5; }
 table.ladder td.num { font: 12px var(--font-mono); color: var(--ink3); }
 table.ladder td.co { font: 12px var(--font-mono); color: var(--ink3); }
 .ladder-note { font: 12.5px/1.5 var(--font-ui); color: var(--ink3); margin-top: -.4em; }
+
+/* company tables in chapter 41 */
+details.cobox { margin: .6em 0; border: 1px solid var(--line); border-left: 4px solid var(--pk); border-radius: 12px; background: var(--bg2); padding: 0 14px; }
+details.cobox summary { cursor: pointer; padding: 11px 0; font: 15px/1.4 var(--font-ui); color: var(--ink2); }
+details.cobox summary b { color: var(--ink); margin-right: 4px; }
+details.cobox[open] { padding-bottom: 10px; }
+details.cobox table.ladder { margin: .2em 0 .4em; }
