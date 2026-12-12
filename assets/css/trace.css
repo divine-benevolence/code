@@ -323,6 +323,11 @@ figure.plate figcaption, .trace .tr-cap { font: 14px/1.5 var(--font-ui); color: 
 .tr-stage { padding: 12px 12px 4px; overflow-x: auto; min-height: 120px; }
 .tr-stage svg { display: block; margin: 0 auto; max-width: 100%; height: auto; overflow: visible; }
 .tr-code { border-left: 1px solid var(--line); background: var(--cb-bg); font: 12.4px/1.55 var(--font-mono); color: var(--cb-ink); padding: 10px 0; overflow: auto; max-height: 420px; }
+.tr-body.has-code.code-below { grid-template-columns: minmax(0, 1fr); }
+.tr-body.code-below .tr-code { border-left: 0; border-top: 1px solid var(--line); max-height: 230px; }
+/* figures, traces and labs bleed past the text column when the window has room */
+@media (min-width: 1060px) { body:not(.rl-open) .prose > .trace, body:not(.rl-open) .prose > figure.plate, body:not(.rl-open) .prose > .lab { margin-left: -84px; margin-right: -84px; } }
+@media (min-width: 1440px) { body.rl-open .prose > .trace, body.rl-open .prose > figure.plate, body.rl-open .prose > .lab { margin-left: -72px; margin-right: -72px; } }
 .tr-code ol { list-style: none; margin: 0; padding: 0; counter-reset: ln; }
 .tr-code li { padding: 0 12px 0 40px; position: relative; white-space: pre; transition: background .25s; }
 .tr-code li::before { counter-increment: ln; content: counter(ln); position: absolute; left: 8px; width: 22px; text-align: right; color: var(--cb-dim); opacity: .7; }
@@ -353,11 +358,11 @@ html[data-motion="off"] .sv .n { transition: none; }
 .sv text.ui { font-family: var(--font-ui); }
 .sv .dim { opacity: var(--dim); }
 /* colour roles: f-<k> fills a cell with marker k; s-<k> strokes it */
-.sv .f1 { fill: var(--m1); } .sv .f2 { fill: var(--m2); } .sv .f3 { fill: var(--m3); } .sv .f4 { fill: var(--m4); } .sv .f5 { fill: var(--m5); } .sv .f6 { fill: var(--m6); } .sv .f7 { fill: var(--m7); } .sv .f8 { fill: var(--m8); } .sv .f0 { fill: var(--m0); }
+.sv .f1, .sv .cell.f1, .sv .node .nb.f1 { fill: var(--m1); } .sv .f2, .sv .cell.f2, .sv .node .nb.f2 { fill: var(--m2); } .sv .f3, .sv .cell.f3, .sv .node .nb.f3 { fill: var(--m3); } .sv .f4, .sv .cell.f4, .sv .node .nb.f4 { fill: var(--m4); } .sv .f5, .sv .cell.f5, .sv .node .nb.f5 { fill: var(--m5); } .sv .f6, .sv .cell.f6, .sv .node .nb.f6 { fill: var(--m6); } .sv .f7, .sv .cell.f7, .sv .node .nb.f7 { fill: var(--m7); } .sv .f8, .sv .cell.f8, .sv .node .nb.f8 { fill: var(--m8); } .sv .f0, .sv .cell.f0, .sv .node .nb.f0 { fill: var(--m0); }
 .sv rect.cell.f1, .sv rect.cell.f2, .sv rect.cell.f3, .sv rect.cell.f4, .sv rect.cell.f5, .sv rect.cell.f6, .sv rect.cell.f7, .sv rect.cell.f8, .sv rect.cell.f0 { stroke: transparent; }
-.sv .t1 { fill: color-mix(in srgb, var(--m1) 24%, var(--cell)); } .sv .t2 { fill: color-mix(in srgb, var(--m2) 24%, var(--cell)); } .sv .t3 { fill: color-mix(in srgb, var(--m3) 24%, var(--cell)); } .sv .t4 { fill: color-mix(in srgb, var(--m4) 28%, var(--cell)); }
-.sv .t5 { fill: color-mix(in srgb, var(--m5) 24%, var(--cell)); } .sv .t6 { fill: color-mix(in srgb, var(--m6) 24%, var(--cell)); } .sv .t7 { fill: color-mix(in srgb, var(--m7) 24%, var(--cell)); } .sv .t8 { fill: color-mix(in srgb, var(--m8) 24%, var(--cell)); } .sv .t0 { fill: color-mix(in srgb, var(--m0) 18%, var(--cell)); }
-.sv .s1 { stroke: var(--m1); } .sv .s2 { stroke: var(--m2); } .sv .s3 { stroke: var(--m3); } .sv .s4 { stroke: var(--m4); } .sv .s5 { stroke: var(--m5); } .sv .s6 { stroke: var(--m6); } .sv .s7 { stroke: var(--m7); } .sv .s8 { stroke: var(--m8); } .sv .s0 { stroke: var(--m0); }
+.sv .t1, .sv .cell.t1, .sv .node .nb.t1 { fill: color-mix(in srgb, var(--m1) 24%, var(--cell)); } .sv .t2, .sv .cell.t2, .sv .node .nb.t2 { fill: color-mix(in srgb, var(--m2) 24%, var(--cell)); } .sv .t3, .sv .cell.t3, .sv .node .nb.t3 { fill: color-mix(in srgb, var(--m3) 24%, var(--cell)); } .sv .t4, .sv .cell.t4, .sv .node .nb.t4 { fill: color-mix(in srgb, var(--m4) 28%, var(--cell)); }
+.sv .t5, .sv .cell.t5, .sv .node .nb.t5 { fill: color-mix(in srgb, var(--m5) 24%, var(--cell)); } .sv .t6, .sv .cell.t6, .sv .node .nb.t6 { fill: color-mix(in srgb, var(--m6) 24%, var(--cell)); } .sv .t7, .sv .cell.t7, .sv .node .nb.t7 { fill: color-mix(in srgb, var(--m7) 24%, var(--cell)); } .sv .t8, .sv .cell.t8, .sv .node .nb.t8 { fill: color-mix(in srgb, var(--m8) 24%, var(--cell)); } .sv .t0, .sv .cell.t0, .sv .node .nb.t0 { fill: color-mix(in srgb, var(--m0) 18%, var(--cell)); }
+.sv .s1, .sv .node .nb.s1 { stroke: var(--m1); } .sv .s2, .sv .node .nb.s2 { stroke: var(--m2); } .sv .s3, .sv .node .nb.s3 { stroke: var(--m3); } .sv .s4, .sv .node .nb.s4 { stroke: var(--m4); } .sv .s5, .sv .node .nb.s5 { stroke: var(--m5); } .sv .s6, .sv .node .nb.s6 { stroke: var(--m6); } .sv .s7, .sv .node .nb.s7 { stroke: var(--m7); } .sv .s8, .sv .node .nb.s8 { stroke: var(--m8); } .sv .s0, .sv .node .nb.s0 { stroke: var(--m0); }
 .sv rect.cell.f1 + text, .sv rect.cell.f2 + text, .sv rect.cell.f3 + text, .sv rect.cell.f5 + text, .sv rect.cell.f6 + text, .sv rect.cell.f7 + text, .sv rect.cell.f8 + text, .sv rect.cell.f0 + text { fill: #fff; }
 .sv rect.cell.f4 + text { fill: #1d1500; }
 .sv .edge { fill: none; stroke: var(--line2); stroke-width: 2; transition: stroke .3s, stroke-width .3s; }
@@ -530,3 +535,66 @@ body.is-home .prose > * { max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 @media print { .bar, .rl, .scrim, .prefs, .pager, .ch-end, .tr-ctl, .tr-in, .palette { display: none !important; } .page { padding-top: 0; margin: 0; max-width: none; } body { background: #fff; } }
+
+/* ───────────────────────────────────────────── trace renderer vocabulary ── */
+.sv rect.cell.mask { fill: transparent; stroke: transparent; }
+.sv rect.cell.heat { stroke: transparent; }
+.sv rect.cell.h0 { fill: color-mix(in srgb, var(--m1) 6%, var(--cell)); } .sv rect.cell.h1 { fill: color-mix(in srgb, var(--m1) 14%, var(--cell)); }
+.sv rect.cell.h2 { fill: color-mix(in srgb, var(--m1) 24%, var(--cell)); } .sv rect.cell.h3 { fill: color-mix(in srgb, var(--m1) 34%, var(--cell)); }
+.sv rect.cell.h4 { fill: color-mix(in srgb, var(--m1) 44%, var(--cell)); } .sv rect.cell.h5 { fill: color-mix(in srgb, var(--m1) 54%, var(--cell)); }
+.sv rect.cell.h6 { fill: color-mix(in srgb, var(--m5) 62%, var(--cell)); } .sv rect.cell.h7 { fill: color-mix(in srgb, var(--m5) 72%, var(--cell)); }
+.sv rect.cell.h8 { fill: color-mix(in srgb, var(--m7) 80%, var(--cell)); } .sv rect.cell.h9 { fill: var(--m7); }
+.sv rect.cell.cur { stroke: var(--ink); stroke-width: 2.6; }
+.sv rect.cell.ring { stroke: var(--m4); stroke-width: 2.4; stroke-dasharray: 4 3; }
+.sv rect.cell.att { fill: color-mix(in srgb, var(--m2) 13%, var(--cell)); }
+.sv text.dimtxt { opacity: .45; }
+.sv rect.cell.dim, .sv g.dim { opacity: var(--dim); }
+.sv rect.vbar { transition: y .35s var(--ease), height .35s var(--ease), fill .3s; }
+.sv rect.water { fill: color-mix(in srgb, var(--m6) 55%, transparent); transition: y .35s var(--ease), height .35s var(--ease); }
+.sv .ptr .pl { font-size: 11px; font-weight: 700; }
+.sv .ptr.c1 .pl { fill: var(--m1); } .sv .ptr.c2 .pl { fill: var(--m2); } .sv .ptr.c3 .pl { fill: var(--m3); } .sv .ptr.c4 .pl { fill: var(--m4); }
+.sv .ptr.c5 .pl { fill: var(--m5); } .sv .ptr.c6 .pl { fill: var(--m6); } .sv .ptr.c7 .pl { fill: var(--m7); } .sv .ptr.c8 .pl { fill: var(--m8); }
+.sv text.kvk { font-size: 12px; font-weight: 700; fill: var(--cell-ink); }
+.sv text.kvv { font-size: 12px; fill: var(--ink2); }
+.sv .kv rect.f1 ~ text, .sv .kv rect.f2 ~ text, .sv .kv rect.f3 ~ text, .sv .kv rect.f5 ~ text, .sv .kv rect.f6 ~ text, .sv .kv rect.f7 ~ text, .sv .kv rect.f8 ~ text { fill: #fff; }
+.sv .cellf { fill: var(--cell); } .sv .line2 { stroke: var(--line2); }
+.sv .nb { stroke-width: 2.2; transition: fill .3s, stroke .3s; }
+.sv .node .nb.t0, .sv .anode .nb.t0 { stroke: var(--line2); }
+.sv text.v.on { fill: #fff; } .sv .f4 ~ text.v.on { fill: #1d1500; }
+.sv text.v.small { font-size: 11.5px; font-weight: 600; }
+.sv text.tag-t { font: 700 10px var(--font-mono); text-anchor: middle; fill: var(--ink2); }
+.sv text.tag-t.s1 { fill: var(--m1); } .sv text.tag-t.s2 { fill: var(--m2); } .sv text.tag-t.s3 { fill: var(--m3); } .sv text.tag-t.s4 { fill: var(--m4); } .sv text.tag-t.s5 { fill: var(--m5); }
+.sv rect.elbg { fill: var(--bg2); stroke: var(--line); }
+.sv text.el { fill: var(--ink2); font-weight: 600; }
+.sv text.sm.mid { text-anchor: middle; } .sv text.sm.end { text-anchor: end; } .sv text.ix.end2 { text-anchor: end; }
+.sv path.arrow { fill: none; stroke-width: 2; opacity: .9; }
+.sv .ah.ahd { fill: var(--line2); }
+.sv .edge.dim { opacity: .3; }
+.sv .now { stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 3 4; opacity: .55; transition: transform .38s var(--ease); }
+.sv .blk rect.cell { stroke: transparent; }
+.sv rect.plotbg { fill: var(--bg3); stroke: var(--line); }
+.sv path.moveseg { stroke: var(--ink3); stroke-width: 1.5; stroke-dasharray: 3 3; fill: none; }
+.sv .pt circle { stroke: var(--bg2); stroke-width: 1.2; transition: fill .35s; }
+.sv .pt path.cen { stroke: var(--ink); stroke-width: 2; }
+.sv .curve.dashc { stroke-dasharray: 6 5; }
+.sv text.cl { font-weight: 700; } .sv text.cl.c1 { fill: var(--m1); } .sv text.cl.c2 { fill: var(--m2); } .sv text.cl.c3 { fill: var(--m3); } .sv text.cl.c4 { fill: var(--m4); }
+.sv text.cl.c5 { fill: var(--m5); } .sv text.cl.c6 { fill: var(--m6); } .sv text.cl.c7 { fill: var(--m7); } .sv text.cl.c8 { fill: var(--m8); }
+.sv .bx rect.boxr { fill-opacity: .08; stroke-width: 2.4; }
+.sv .bx rect.boxr.s0 { stroke: var(--line2); } .sv .bx rect.boxt.f0 { fill: var(--line2); }
+.sv .bx text.boxl { font: 700 10px var(--font-mono); fill: #fff; dominant-baseline: central; }
+.sv .bx.dropped { opacity: .4; } .sv .bx.dropped rect.boxr { stroke-dasharray: 5 4; }
+.sv rect.agrp { fill: color-mix(in srgb, var(--ink) 3%, transparent); stroke: var(--line2); stroke-dasharray: 5 5; stroke-width: 1.3; }
+.sv rect.agrp.s1 { stroke: var(--m1); } .sv rect.agrp.s3 { stroke: var(--m3); } .sv rect.agrp.s5 { stroke: var(--m5); } .sv rect.agrp.s6 { stroke: var(--m6); }
+.sv text.agl { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.sv .nbl { fill: none; stroke-width: 1.6; }
+.sv rect.stk { fill: var(--bg3); stroke-width: 1.4; opacity: .9; }
+.sv text.akind { font: 700 8.5px var(--font-mono); letter-spacing: .12em; text-anchor: middle; fill: var(--ink3); }
+.sv text.aname { font: 650 12.5px var(--font-ui); text-anchor: middle; fill: var(--cell-ink); }
+.sv text.akind.on, .sv text.aname.on { fill: #fff; }
+.sv .pkt circle { stroke: var(--bg2); stroke-width: 2; }
+.sv text.pktl { font: 700 10.5px var(--font-mono); fill: var(--ink); paint-order: stroke; stroke: var(--bg2); stroke-width: 3px; }
+.sv text.ttx { font: 13.5px var(--font-ui); fill: var(--ink2); dominant-baseline: central; }
+.sv .anode, .sv .pkt { transition: transform .55s var(--ease); }
+html[data-motion="off"] .sv .anode, html[data-motion="off"] .sv .pkt, html[data-motion="off"] .sv .now, html[data-motion="off"] .sv rect.vbar, html[data-motion="off"] .sv rect.water { transition: none; }
+.tr-in input.short { width: 70px; }
+.trace.is-live:focus-visible { outline: 2px solid var(--pk); outline-offset: 3px; }
