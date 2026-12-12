@@ -614,3 +614,11 @@ body.is-home .prose > * { max-width: none; }
 html[data-motion="off"] .sv .anode, html[data-motion="off"] .sv .pkt, html[data-motion="off"] .sv .now, html[data-motion="off"] .sv rect.vbar, html[data-motion="off"] .sv rect.water { transition: none; }
 .tr-in input.short { width: 70px; }
 .trace.is-live:focus-visible { outline: 2px solid var(--pk); outline-offset: 3px; }
+
+/* chapter problem ladders */
+table.ladder td.ck, table.ladder th.ck { width: 30px; text-align: center; }
+table.ladder input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--m3); cursor: pointer; }
+table.ladder tr.solved td:not(.ck) { opacity: .5; }
+table.ladder td.num { font: 12px var(--font-mono); color: var(--ink3); }
+table.ladder td.co { font: 12px var(--font-mono); color: var(--ink3); }
+.ladder-note { font: 12.5px/1.5 var(--font-ui); color: var(--ink3); margin-top: -.4em; }

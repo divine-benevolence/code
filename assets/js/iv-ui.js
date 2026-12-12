@@ -314,6 +314,17 @@
     paintAtlas();
   }
 
+  // ------------------------------------------------- chapter ladders share the solved set
+  $$('table.ladder tr[data-id]').forEach(function (tr) {
+    var id = tr.getAttribute('data-id'), ck = $('input[type="checkbox"]', tr), s = store.get('iv-solved', {});
+    if (!ck) return; ck.checked = !!s[id]; tr.classList.toggle('solved', ck.checked);
+    ck.addEventListener('change', function () {
+      var s2 = store.get('iv-solved', {});
+      if (ck.checked) s2[id] = 1; else s2[id] = 0;
+      store.set('iv-solved', s2); tr.classList.toggle('solved', ck.checked);
+    });
+  });
+
   // ------------------------------------------------- Problem Bank tracker
   var pbt = $('#pbTable');
   if (pbt) {

@@ -1,0 +1,148 @@
+# The Pattern Atlas. One entry per pattern: the cues in a problem statement that point to it,
+# the move that defines it, its cost, the chapter that teaches it and the trace that draws it.
+# Drives atlas.md, the chapter ladders (via problems.yml `pat`), search.json and patterns.json.
+#   k  = part colour slot (1 coding, 2 design-in-code, 3 system design, 4 ML coding, 8 optimization)
+- { id: prefix, n: "Prefix sums + hash map", ch: 03_arrays_hashing_prefix_sums, k: 1, trace: subarraySumK, c: "O(n) time · O(n) space",
+    cues: [contiguous subarray, sum equals k, count subarrays, range sum],
+    w: "Turn 'a subarray sums to k' into 'two prefixes differ by k' and look the partner up in a hash map." }
+- { id: hash, n: "Hash map: complement & counting", ch: 03_arrays_hashing_prefix_sums, k: 1, c: "O(n) time · O(n) space",
+    cues: [pairs, duplicates, anagrams, frequency, seen before],
+    w: "Store what you have seen; for each new item ask the map for the partner it needs." }
+- { id: two-ptr, n: "Two pointers (converging)", ch: 04_two_pointers, k: 1, trace: twoSumSorted, c: "O(n) · O(1)",
+    cues: [sorted array, pairs, triplets, palindrome, in-place],
+    w: "Start at both ends; the comparison tells you which end can be discarded for good." }
+- { id: partition, n: "Partition / Dutch flag", ch: 04_two_pointers, k: 1, trace: dutchFlag, c: "O(n) · O(1)",
+    cues: [in-place, three classes, move zeroes, partition],
+    w: "Keep regions [done-low | unknown | done-high] and shrink the unknown band one swap at a time." }
+- { id: window, n: "Sliding window (variable)", ch: 05_sliding_window, k: 1, trace: longestUnique, c: "O(n) · O(alphabet)",
+    cues: [contiguous subarray, longest, shortest, at most k, substring],
+    w: "Grow the right edge; while the window breaks the rule, shrink the left edge. Each index enters and leaves once." }
+- { id: deque, n: "Monotonic deque", ch: 05_sliding_window, k: 1, trace: windowMax, c: "O(n) · O(k)",
+    cues: [window maximum, window minimum, fixed window, stream],
+    w: "Keep candidates in decreasing order; anything smaller behind a newcomer can never be the max again." }
+- { id: bsearch, n: "Binary search (lower bound)", ch: 06_binary_search, k: 1, trace: lowerBound, c: "O(log n) · O(1)",
+    cues: [sorted array, first position, insert position, rotated],
+    w: "Maintain the invariant 'answer is in [lo, hi)'; halve until lo == hi." }
+- { id: bisect-ans, n: "Binary search on the answer", ch: 06_binary_search, k: 1, trace: bisectAnswer, c: "O(n log range)",
+    cues: [minimum that works, maximum that works, capacity, speed, monotone feasibility],
+    w: "If 'can we do it with x?' flips from no to yes exactly once, bisect over x." }
+- { id: mono-stack, n: "Monotonic stack", ch: 07_stacks_and_monotonic, k: 1, trace: nextGreater, c: "O(n) · O(n)",
+    cues: [next greater, previous smaller, span, histogram, temperatures],
+    w: "Each element pops everything it beats; the popper is the answer for the popped." }
+- { id: stack, n: "Stack for nesting & parsing", ch: 07_stacks_and_monotonic, k: 1, c: "O(n) · O(n)",
+    cues: [parentheses, nested, evaluate expression, undo, decode string],
+    w: "Push on open, resolve on close: the stack holds exactly the unfinished context." }
+- { id: llist, n: "Linked-list surgery", ch: 08_linked_lists, k: 1, trace: reverseList, c: "O(n) · O(1)",
+    cues: [reverse, merge lists, reorder, remove nth, dummy head],
+    w: "Name prev / cur / nxt, draw the arrows, and use a dummy head so the first node is not special." }
+- { id: fast-slow, n: "Fast & slow pointers", ch: 08_linked_lists, k: 1, trace: floyd, c: "O(n) · O(1)",
+    cues: [cycle, middle of list, duplicate number, happy number],
+    w: "One pointer at speed 2, one at speed 1: they meet inside any cycle; reset one to find the entry." }
+- { id: heap, n: "Heap / top-k", ch: 09_heaps_and_top_k, k: 1, trace: topK, c: "O(n log k) · O(k)",
+    cues: [top k, kth largest, k closest, stream, schedule by priority],
+    w: "Keep a size-k min-heap of the best so far; the root is the bar a newcomer must clear." }
+- { id: kway, n: "K-way merge & two heaps", ch: 09_heaps_and_top_k, k: 1, trace: heapOps, c: "O(n log k)",
+    cues: [merge k sorted, median of stream, smallest range, sliding median],
+    w: "A heap holds one frontier element per source; two heaps hold the halves of a running median." }
+- { id: intervals, n: "Sort & merge intervals", ch: 10_intervals_and_sweep, k: 1, trace: mergeIntervals, c: "O(n log n)",
+    cues: [intervals, overlap, merge, insert interval, free time],
+    w: "Sort by start; an interval either extends the last merged one or starts a new one." }
+- { id: sweep, n: "Sweep line / event counting", ch: 10_intervals_and_sweep, k: 1, trace: meetingRooms, c: "O(n log n)",
+    cues: [rooms needed, maximum overlap, calendar, skyline, events],
+    w: "Turn intervals into +1/−1 events, sort them, and the running sum is the overlap." }
+- { id: tree-dfs, n: "Tree DFS (return values up)", ch: 11_trees, k: 1, trace: traversals, c: "O(n) · O(h)",
+    cues: [binary tree, depth, diameter, path sum, lowest common ancestor, validate BST],
+    w: "Decide what each subtree returns to its parent; the answer is assembled on the way up." }
+- { id: tree-bfs, n: "Tree BFS (level order)", ch: 11_trees, k: 1, c: "O(n) · O(width)",
+    cues: [level order, right side view, zigzag, minimum depth, serialize],
+    w: "A queue, processed one level at a time by snapshotting its length." }
+- { id: grid-bfs, n: "Grid BFS / DFS flood fill", ch: 12_graphs_traversal, k: 1, trace: islands, c: "O(rows·cols)",
+    cues: [grid, islands, connected cells, rotting oranges, shortest steps, multi-source],
+    w: "Each cell is a node with four neighbours; mark on push, not on pop." }
+- { id: topo, n: "Topological sort (Kahn)", ch: 12_graphs_traversal, k: 1, trace: topoSort, c: "O(V + E)",
+    cues: [dependencies, prerequisites, build order, course schedule, detect cycle in DAG],
+    w: "Repeatedly emit a node with in-degree 0; if nodes remain, there is a cycle." }
+- { id: dijkstra, n: "Dijkstra / 0-1 BFS", ch: 13_shortest_paths_and_union_find, k: 1, trace: dijkstra, c: "O((V + E) log V)",
+    cues: [shortest path, weighted, network delay, cheapest, minimum effort],
+    w: "Pop the closest unsettled node from a heap; relax its edges; skip stale heap entries." }
+- { id: dsu, n: "Union-find (DSU)", ch: 13_shortest_paths_and_union_find, k: 1, trace: unionFind, c: "≈ O(α(n)) per op",
+    cues: [connected components, merge groups, redundant edge, accounts merge, Kruskal],
+    w: "Every set has a root; union by size and path compression keep trees almost flat." }
+- { id: backtrack, n: "Backtracking", ch: 14_backtracking, k: 1, trace: backtrack, c: "O(branches^depth)",
+    cues: [all combinations, all permutations, subsets, generate, n-queens, word search],
+    w: "choose → explore → un-choose, with pruning as early as the constraints allow." }
+- { id: dp1, n: "DP on sequences (1D)", ch: 15_dp_foundations, k: 1, trace: lis, c: "O(n) to O(n²)",
+    cues: [count ways, minimum cost, maximum sum, climbing stairs, house robber, LIS],
+    w: "Define dp[i] in one sentence, write the recurrence from smaller i, pick the order." }
+- { id: dp2, n: "DP on two strings / grids", ch: 15_dp_foundations, k: 1, trace: editDistance, c: "O(n·m)",
+    cues: [edit distance, longest common subsequence, unique paths, two strings, grid min path],
+    w: "dp[i][j] answers the question for prefixes a[:i] and b[:j]; three neighbours feed each cell." }
+- { id: knap, n: "Knapsack (0/1 and unbounded)", ch: 16_dp_knapsack, k: 1, trace: knapsack, c: "O(n·W)",
+    cues: [capacity, subset sum, partition equal subset, coin change, target sum],
+    w: "Items × capacity table; 0/1 iterates capacity downwards, unbounded upwards." }
+- { id: dp-adv, n: "Interval, bitmask & state-machine DP", ch: 17_dp_advanced, k: 1, trace: stockStates, c: "varies",
+    cues: [burst balloons, palindrome partition, travelling salesman, buy and sell stock, cooldown, assign tasks],
+    w: "Name the state explicitly: an interval [i, j], a subset mask, or a machine state with transitions." }
+- { id: greedy, n: "Greedy with an exchange argument", ch: 18_greedy, k: 1, trace: activity, c: "O(n log n)",
+    cues: [maximum non-overlapping, jump game, gas station, assign, minimum arrows, schedule],
+    w: "Sort by the right key and commit; prove it by swapping any optimal solution into yours." }
+- { id: trie, n: "Trie (prefix tree)", ch: 19_tries_and_strings, k: 1, trace: trie, c: "O(length) per op",
+    cues: [prefix, autocomplete, word search II, dictionary, longest common prefix],
+    w: "One node per prefix; words share their common prefix path." }
+- { id: strmatch, n: "String matching (KMP / rolling hash)", ch: 19_tries_and_strings, k: 1, trace: kmp, c: "O(n + m)",
+    cues: [find pattern, repeated substring, shortest palindrome, substring search],
+    w: "Reuse what a failed match already told you: the failure function or a rolling hash." }
+- { id: bits, n: "Bits & math", ch: 20_bits_math_randomness, k: 1, trace: bitTricks, c: "O(1) to O(n log log n)",
+    cues: [single number, power of two, count bits, subsets as masks, primes, gcd, modulo],
+    w: "x & (x − 1) drops the lowest set bit; XOR cancels pairs; masks enumerate subsets." }
+- { id: random, n: "Randomness & sampling", ch: 20_bits_math_randomness, k: 1, c: "O(n) · O(k)",
+    cues: [random pick, reservoir, shuffle, weighted sampling, stream of unknown length],
+    w: "Reservoir sampling keeps item i with probability k/i; prefix sums + bisect give weighted picks." }
+- { id: range, n: "Fenwick / segment tree", ch: 21_range_queries, k: 1, trace: fenwick, c: "O(log n) per op",
+    cues: [range sum with updates, count smaller after self, range minimum, inversions],
+    w: "Store partial sums over power-of-two blocks; i & −i jumps between them." }
+- { id: design-ds, n: "Design-a-data-structure", ch: 22_design_a_data_structure, k: 2, trace: lru, c: "O(1) per op",
+    cues: [LRU, LFU, O(1) operations, get and put, randomized set, time-based store, iterator],
+    w: "Combine two structures so each covers the other's weakness: hash map + linked list, map + array." }
+- { id: ood, n: "Object-oriented / low-level design", ch: 23_object_oriented_design, k: 2, c: "—",
+    cues: [parking lot, elevator, vending machine, library, class diagram, extensible],
+    w: "Nouns become classes, verbs become methods, variation points become interfaces." }
+- { id: concur, n: "Concurrency primitives", ch: 24_concurrency, k: 2, trace: race, c: "—",
+    cues: [thread-safe, producer consumer, rate limiter, bounded queue, print in order, deadlock],
+    w: "Find the shared state, guard it with one lock, and wait on a condition instead of spinning." }
+- { id: sd-cache, n: "Caching & CDNs", ch: 27_caching_and_load_balancing, k: 3, trace: readPath, c: "—",
+    cues: [read heavy, hot keys, low latency, static assets, p99],
+    w: "Put the answer closer to the asker; decide how it gets stale and how it gets refreshed." }
+- { id: sd-shard, n: "Sharding & consistent hashing", ch: 28_data_storage_and_sharding, k: 3, c: "—",
+    cues: [too much data, write heavy, hot partition, rebalancing, multi-region],
+    w: "Split by a key so each machine owns a slice; consistent hashing moves only 1/N keys on a resize." }
+- { id: sd-repl, n: "Replication & quorums", ch: 28_data_storage_and_sharding, k: 3, trace: replication, c: "—",
+    cues: [high availability, durability, read replicas, failover, consistency level],
+    w: "Copies for safety and reads; R + W > N makes reads see the latest write." }
+- { id: sd-queue, n: "Queues, streams & back-pressure", ch: 29_async_queues_and_rate_limits, k: 3, trace: queueFanout, c: "—",
+    cues: [spiky traffic, async processing, fan-out, exactly once, retries, rate limit],
+    w: "Decouple producers from consumers; make consumers idempotent; bound every queue." }
+- { id: sd-consensus, n: "Leader election & consensus", ch: 30_reliability_and_consistency, k: 3, trace: election, c: "—",
+    cues: [single leader, split brain, coordination, distributed lock, strong consistency],
+    w: "A majority quorum agrees on one log; terms fence off stale leaders." }
+- { id: ml-classic, n: "Classic ML from scratch", ch: 34_classic_ml_from_scratch, k: 4, trace: kmeans, c: "—",
+    cues: [implement k-means, logistic regression, gradient descent, decision tree, kNN],
+    w: "Write the objective, vectorize the update, test on a toy set where you know the answer." }
+- { id: ml-nn, n: "Neural nets & backprop from scratch", ch: 35_neural_nets_from_scratch, k: 4, trace: conv2d, c: "—",
+    cues: [implement backprop, conv2d, softmax cross-entropy, MLP, numerical gradient check],
+    w: "Forward caches what backward needs; check every gradient numerically once." }
+- { id: ml-attn, n: "Attention & decoding from scratch", ch: 36_transformers_from_scratch, k: 4, trace: kvDecode, c: "O(n²·d) per layer",
+    cues: [implement attention, causal mask, KV cache, beam search, top-p sampling],
+    w: "Q·Kᵀ/√d, mask, softmax, ·V; at decode time append one K/V and attend over the cache." }
+- { id: ml-vision, n: "Vision post-processing", ch: 37_vision_coding, k: 4, trace: nms, c: "O(n²) worst case",
+    cues: [IoU, non-maximum suppression, anchors, mAP, bounding boxes],
+    w: "Sort by score, keep the best, suppress everything that overlaps it beyond a threshold." }
+- { id: ml-num, n: "Numerically stable & fast kernels", ch: 38_numerical_and_performance, k: 4, trace: onlineSoftmax, c: "—",
+    cues: [softmax overflow, log-sum-exp, online softmax, reduction, memory bound, vectorize],
+    w: "Subtract the running max; stream in tiles; count bytes before FLOPs." }
+- { id: mo-quant, n: "Quantize & dequantize", ch: 46_model_optimization_coding, k: 8, c: "O(n)",
+    cues: [int8, int4, scale and zero point, per-channel, calibration, fake quant],
+    w: "q = clamp(round(x/s) + z); pick s from a range; measure the error you introduced." }
+- { id: mo-sparse, n: "Structured sparsity & pruning", ch: 46_model_optimization_coding, k: 8, trace: sparsity24, c: "O(n)",
+    cues: ["2:4 sparsity", magnitude pruning, mask, N:M, structured pruning],
+    w: "Keep the largest |w| in each group of M; the hardware skips the zeros only if the pattern is regular." }

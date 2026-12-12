@@ -1,0 +1,210 @@
+# The Problem Bank: every problem linked from a chapter ladder. Fields:
+#   n = LeetCode number, s = LeetCode slug, t = title, pat = pattern id (patterns.yml), d = e/m/h,
+#   co = companies where the problem (or a close variant) appears in public candidate reports
+#        (Glassdoor, interviewing.io, Exponent, LeetCode Discuss). Indicative, not verified; see problems.md.
+# Company tags for Apple, NVIDIA, OpenAI and Anthropic are added only where a cited report supports them.
+- { n: 560, s: subarray-sum-equals-k, t: "Subarray Sum Equals K", pat: prefix, d: m, co: [meta, google, amazon] }
+- { n: 523, s: continuous-subarray-sum, t: "Continuous Subarray Sum", pat: prefix, d: m, co: [meta] }
+- { n: 238, s: product-of-array-except-self, t: "Product of Array Except Self", pat: prefix, d: m, co: [amazon, meta] }
+- { n: 525, s: contiguous-array, t: "Contiguous Array", pat: prefix, d: m, co: [] }
+- { n: 974, s: subarray-sums-divisible-by-k, t: "Subarray Sums Divisible by K", pat: prefix, d: m, co: [] }
+- { n: 304, s: range-sum-query-2d-immutable, t: "Range Sum Query 2D – Immutable", pat: prefix, d: m, co: [] }
+- { n: 1, s: two-sum, t: "Two Sum", pat: hash, d: e, co: [google, amazon, meta] }
+- { n: 49, s: group-anagrams, t: "Group Anagrams", pat: hash, d: m, co: [amazon, meta] }
+- { n: 128, s: longest-consecutive-sequence, t: "Longest Consecutive Sequence", pat: hash, d: m, co: [google] }
+- { n: 217, s: contains-duplicate, t: "Contains Duplicate", pat: hash, d: e, co: [] }
+- { n: 380, s: insert-delete-getrandom-o1, t: "Insert Delete GetRandom O(1)", pat: hash, d: m, co: [meta, amazon] }
+- { n: 36, s: valid-sudoku, t: "Valid Sudoku", pat: hash, d: m, co: [] }
+- { n: 167, s: two-sum-ii-input-array-is-sorted, t: "Two Sum II – Sorted Input", pat: two-ptr, d: m, co: [] }
+- { n: 15, s: 3sum, t: "3Sum", pat: two-ptr, d: m, co: [meta, amazon] }
+- { n: 11, s: container-with-most-water, t: "Container With Most Water", pat: two-ptr, d: m, co: [amazon] }
+- { n: 125, s: valid-palindrome, t: "Valid Palindrome", pat: two-ptr, d: e, co: [meta] }
+- { n: 680, s: valid-palindrome-ii, t: "Valid Palindrome II", pat: two-ptr, d: e, co: [meta] }
+- { n: 42, s: trapping-rain-water, t: "Trapping Rain Water", pat: two-ptr, d: h, co: [google, amazon] }
+- { n: 16, s: 3sum-closest, t: "3Sum Closest", pat: two-ptr, d: m, co: [] }
+- { n: 75, s: sort-colors, t: "Sort Colors", pat: partition, d: m, co: [microsoft] }
+- { n: 283, s: move-zeroes, t: "Move Zeroes", pat: partition, d: e, co: [meta] }
+- { n: 26, s: remove-duplicates-from-sorted-array, t: "Remove Duplicates from Sorted Array", pat: partition, d: e, co: [] }
+- { n: 215, s: kth-largest-element-in-an-array, t: "Kth Largest Element (quickselect)", pat: partition, d: m, co: [meta, amazon] }
+- { n: 3, s: longest-substring-without-repeating-characters, t: "Longest Substring Without Repeating Characters", pat: window, d: m, co: [amazon, google] }
+- { n: 424, s: longest-repeating-character-replacement, t: "Longest Repeating Character Replacement", pat: window, d: m, co: [] }
+- { n: 438, s: find-all-anagrams-in-a-string, t: "Find All Anagrams in a String", pat: window, d: m, co: [] }
+- { n: 76, s: minimum-window-substring, t: "Minimum Window Substring", pat: window, d: h, co: [meta, google] }
+- { n: 209, s: minimum-size-subarray-sum, t: "Minimum Size Subarray Sum", pat: window, d: m, co: [] }
+- { n: 1004, s: max-consecutive-ones-iii, t: "Max Consecutive Ones III", pat: window, d: m, co: [meta] }
+- { n: 992, s: subarrays-with-k-different-integers, t: "Subarrays with K Different Integers", pat: window, d: h, co: [] }
+- { n: 239, s: sliding-window-maximum, t: "Sliding Window Maximum", pat: deque, d: h, co: [google, amazon] }
+- { n: 1438, s: longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit, t: "Longest Subarray With Abs Diff ≤ Limit", pat: deque, d: m, co: [] }
+- { n: 862, s: shortest-subarray-with-sum-at-least-k, t: "Shortest Subarray with Sum at Least K", pat: deque, d: h, co: [] }
+- { n: 704, s: binary-search, t: "Binary Search", pat: bsearch, d: e, co: [] }
+- { n: 34, s: find-first-and-last-position-of-element-in-sorted-array, t: "First and Last Position in Sorted Array", pat: bsearch, d: m, co: [meta] }
+- { n: 33, s: search-in-rotated-sorted-array, t: "Search in Rotated Sorted Array", pat: bsearch, d: m, co: [meta, amazon, microsoft] }
+- { n: 153, s: find-minimum-in-rotated-sorted-array, t: "Find Minimum in Rotated Sorted Array", pat: bsearch, d: m, co: [] }
+- { n: 74, s: search-a-2d-matrix, t: "Search a 2D Matrix", pat: bsearch, d: m, co: [] }
+- { n: 162, s: find-peak-element, t: "Find Peak Element", pat: bsearch, d: m, co: [meta, google] }
+- { n: 4, s: median-of-two-sorted-arrays, t: "Median of Two Sorted Arrays", pat: bsearch, d: h, co: [google] }
+- { n: 981, s: time-based-key-value-store, t: "Time Based Key-Value Store", pat: bsearch, d: m, co: [google] }
+- { n: 875, s: koko-eating-bananas, t: "Koko Eating Bananas", pat: bisect-ans, d: m, co: [] }
+- { n: 1011, s: capacity-to-ship-packages-within-d-days, t: "Capacity To Ship Packages Within D Days", pat: bisect-ans, d: m, co: [amazon] }
+- { n: 410, s: split-array-largest-sum, t: "Split Array Largest Sum", pat: bisect-ans, d: h, co: [google] }
+- { n: 1482, s: minimum-number-of-days-to-make-m-bouquets, t: "Minimum Days to Make m Bouquets", pat: bisect-ans, d: m, co: [] }
+- { n: 719, s: find-k-th-smallest-pair-distance, t: "K-th Smallest Pair Distance", pat: bisect-ans, d: h, co: [google] }
+- { n: 739, s: daily-temperatures, t: "Daily Temperatures", pat: mono-stack, d: m, co: [] }
+- { n: 503, s: next-greater-element-ii, t: "Next Greater Element II", pat: mono-stack, d: m, co: [] }
+- { n: 84, s: largest-rectangle-in-histogram, t: "Largest Rectangle in Histogram", pat: mono-stack, d: h, co: [google, amazon] }
+- { n: 901, s: online-stock-span, t: "Online Stock Span", pat: mono-stack, d: m, co: [] }
+- { n: 907, s: sum-of-subarray-minimums, t: "Sum of Subarray Minimums", pat: mono-stack, d: m, co: [] }
+- { n: 402, s: remove-k-digits, t: "Remove K Digits", pat: mono-stack, d: m, co: [] }
+- { n: 20, s: valid-parentheses, t: "Valid Parentheses", pat: stack, d: e, co: [amazon, meta] }
+- { n: 150, s: evaluate-reverse-polish-notation, t: "Evaluate Reverse Polish Notation", pat: stack, d: m, co: [] }
+- { n: 227, s: basic-calculator-ii, t: "Basic Calculator II", pat: stack, d: m, co: [meta] }
+- { n: 394, s: decode-string, t: "Decode String", pat: stack, d: m, co: [google] }
+- { n: 155, s: min-stack, t: "Min Stack", pat: stack, d: m, co: [amazon] }
+- { n: 1249, s: minimum-remove-to-make-valid-parentheses, t: "Minimum Remove to Make Valid Parentheses", pat: stack, d: m, co: [meta] }
+- { n: 206, s: reverse-linked-list, t: "Reverse Linked List", pat: llist, d: e, co: [microsoft] }
+- { n: 21, s: merge-two-sorted-lists, t: "Merge Two Sorted Lists", pat: llist, d: e, co: [] }
+- { n: 19, s: remove-nth-node-from-end-of-list, t: "Remove Nth Node From End of List", pat: llist, d: m, co: [] }
+- { n: 143, s: reorder-list, t: "Reorder List", pat: llist, d: m, co: [] }
+- { n: 138, s: copy-list-with-random-pointer, t: "Copy List with Random Pointer", pat: llist, d: m, co: [meta, amazon] }
+- { n: 25, s: reverse-nodes-in-k-group, t: "Reverse Nodes in k-Group", pat: llist, d: h, co: [microsoft] }
+- { n: 141, s: linked-list-cycle, t: "Linked List Cycle", pat: fast-slow, d: e, co: [] }
+- { n: 142, s: linked-list-cycle-ii, t: "Linked List Cycle II", pat: fast-slow, d: m, co: [] }
+- { n: 876, s: middle-of-the-linked-list, t: "Middle of the Linked List", pat: fast-slow, d: e, co: [] }
+- { n: 287, s: find-the-duplicate-number, t: "Find the Duplicate Number", pat: fast-slow, d: m, co: [] }
+- { n: 202, s: happy-number, t: "Happy Number", pat: fast-slow, d: e, co: [] }
+- { n: 347, s: top-k-frequent-elements, t: "Top K Frequent Elements", pat: heap, d: m, co: [amazon, meta] }
+- { n: 973, s: k-closest-points-to-origin, t: "K Closest Points to Origin", pat: heap, d: m, co: [meta, amazon] }
+- { n: 621, s: task-scheduler, t: "Task Scheduler", pat: heap, d: m, co: [meta] }
+- { n: 767, s: reorganize-string, t: "Reorganize String", pat: heap, d: m, co: [amazon] }
+- { n: 703, s: kth-largest-element-in-a-stream, t: "Kth Largest Element in a Stream", pat: heap, d: e, co: [] }
+- { n: 23, s: merge-k-sorted-lists, t: "Merge k Sorted Lists", pat: kway, d: h, co: [meta, amazon, google] }
+- { n: 295, s: find-median-from-data-stream, t: "Find Median from Data Stream", pat: kway, d: h, co: [google, amazon] }
+- { n: 378, s: kth-smallest-element-in-a-sorted-matrix, t: "Kth Smallest Element in a Sorted Matrix", pat: kway, d: m, co: [] }
+- { n: 632, s: smallest-range-covering-elements-from-k-lists, t: "Smallest Range Covering Elements from K Lists", pat: kway, d: h, co: [] }
+- { n: 502, s: ipo, t: "IPO", pat: kway, d: h, co: [] }
+- { n: 56, s: merge-intervals, t: "Merge Intervals", pat: intervals, d: m, co: [meta, google] }
+- { n: 57, s: insert-interval, t: "Insert Interval", pat: intervals, d: m, co: [google] }
+- { n: 986, s: interval-list-intersections, t: "Interval List Intersections", pat: intervals, d: m, co: [meta] }
+- { n: 759, s: employee-free-time, t: "Employee Free Time", pat: intervals, d: h, co: [] }
+- { n: 729, s: my-calendar-i, t: "My Calendar I", pat: intervals, d: m, co: [google] }
+- { n: 253, s: meeting-rooms-ii, t: "Meeting Rooms II", pat: sweep, d: m, co: [meta, google, amazon] }
+- { n: 1094, s: car-pooling, t: "Car Pooling", pat: sweep, d: m, co: [] }
+- { n: 218, s: the-skyline-problem, t: "The Skyline Problem", pat: sweep, d: h, co: [google] }
+- { n: 732, s: my-calendar-iii, t: "My Calendar III", pat: sweep, d: m, co: [] }
+- { n: 1854, s: maximum-population-year, t: "Maximum Population Year", pat: sweep, d: m, co: [] }
+- { n: 104, s: maximum-depth-of-binary-tree, t: "Maximum Depth of Binary Tree", pat: tree-dfs, d: e, co: [] }
+- { n: 543, s: diameter-of-binary-tree, t: "Diameter of Binary Tree", pat: tree-dfs, d: e, co: [meta] }
+- { n: 98, s: validate-binary-search-tree, t: "Validate Binary Search Tree", pat: tree-dfs, d: m, co: [amazon, microsoft] }
+- { n: 236, s: lowest-common-ancestor-of-a-binary-tree, t: "Lowest Common Ancestor of a Binary Tree", pat: tree-dfs, d: m, co: [meta, amazon] }
+- { n: 124, s: binary-tree-maximum-path-sum, t: "Binary Tree Maximum Path Sum", pat: tree-dfs, d: h, co: [meta, google] }
+- { n: 230, s: kth-smallest-element-in-a-bst, t: "Kth Smallest Element in a BST", pat: tree-dfs, d: m, co: [] }
+- { n: 105, s: construct-binary-tree-from-preorder-and-inorder-traversal, t: "Construct Tree from Preorder & Inorder", pat: tree-dfs, d: m, co: [] }
+- { n: 102, s: binary-tree-level-order-traversal, t: "Binary Tree Level Order Traversal", pat: tree-bfs, d: m, co: [amazon] }
+- { n: 199, s: binary-tree-right-side-view, t: "Binary Tree Right Side View", pat: tree-bfs, d: m, co: [meta] }
+- { n: 103, s: binary-tree-zigzag-level-order-traversal, t: "Zigzag Level Order Traversal", pat: tree-bfs, d: m, co: [] }
+- { n: 297, s: serialize-and-deserialize-binary-tree, t: "Serialize and Deserialize Binary Tree", pat: tree-bfs, d: h, co: [google, amazon, meta] }
+- { n: 314, s: binary-tree-vertical-order-traversal, t: "Binary Tree Vertical Order Traversal", pat: tree-bfs, d: m, co: [meta] }
+- { n: 200, s: number-of-islands, t: "Number of Islands", pat: grid-bfs, d: m, co: [amazon, google, meta] }
+- { n: 994, s: rotting-oranges, t: "Rotting Oranges", pat: grid-bfs, d: m, co: [amazon] }
+- { n: 695, s: max-area-of-island, t: "Max Area of Island", pat: grid-bfs, d: m, co: [] }
+- { n: 417, s: pacific-atlantic-water-flow, t: "Pacific Atlantic Water Flow", pat: grid-bfs, d: m, co: [] }
+- { n: 1091, s: shortest-path-in-binary-matrix, t: "Shortest Path in Binary Matrix", pat: grid-bfs, d: m, co: [meta] }
+- { n: 127, s: word-ladder, t: "Word Ladder", pat: grid-bfs, d: h, co: [amazon, google] }
+- { n: 133, s: clone-graph, t: "Clone Graph", pat: grid-bfs, d: m, co: [meta] }
+- { n: 207, s: course-schedule, t: "Course Schedule", pat: topo, d: m, co: [amazon, google] }
+- { n: 210, s: course-schedule-ii, t: "Course Schedule II", pat: topo, d: m, co: [] }
+- { n: 269, s: alien-dictionary, t: "Alien Dictionary", pat: topo, d: h, co: [google, meta] }
+- { n: 329, s: longest-increasing-path-in-a-matrix, t: "Longest Increasing Path in a Matrix", pat: topo, d: h, co: [google] }
+- { n: 802, s: find-eventual-safe-states, t: "Find Eventual Safe States", pat: topo, d: m, co: [] }
+- { n: 743, s: network-delay-time, t: "Network Delay Time", pat: dijkstra, d: m, co: [] }
+- { n: 787, s: cheapest-flights-within-k-stops, t: "Cheapest Flights Within K Stops", pat: dijkstra, d: m, co: [] }
+- { n: 1631, s: path-with-minimum-effort, t: "Path With Minimum Effort", pat: dijkstra, d: m, co: [google] }
+- { n: 778, s: swim-in-rising-water, t: "Swim in Rising Water", pat: dijkstra, d: h, co: [] }
+- { n: 1514, s: path-with-maximum-probability, t: "Path with Maximum Probability", pat: dijkstra, d: m, co: [] }
+- { n: 547, s: number-of-provinces, t: "Number of Provinces", pat: dsu, d: m, co: [] }
+- { n: 684, s: redundant-connection, t: "Redundant Connection", pat: dsu, d: m, co: [] }
+- { n: 721, s: accounts-merge, t: "Accounts Merge", pat: dsu, d: m, co: [meta, google] }
+- { n: 1584, s: min-cost-to-connect-all-points, t: "Min Cost to Connect All Points (MST)", pat: dsu, d: m, co: [] }
+- { n: 990, s: satisfiability-of-equality-equations, t: "Satisfiability of Equality Equations", pat: dsu, d: m, co: [] }
+- { n: 78, s: subsets, t: "Subsets", pat: backtrack, d: m, co: [meta] }
+- { n: 46, s: permutations, t: "Permutations", pat: backtrack, d: m, co: [] }
+- { n: 39, s: combination-sum, t: "Combination Sum", pat: backtrack, d: m, co: [amazon] }
+- { n: 79, s: word-search, t: "Word Search", pat: backtrack, d: m, co: [amazon, microsoft] }
+- { n: 51, s: n-queens, t: "N-Queens", pat: backtrack, d: h, co: [] }
+- { n: 17, s: letter-combinations-of-a-phone-number, t: "Letter Combinations of a Phone Number", pat: backtrack, d: m, co: [amazon] }
+- { n: 131, s: palindrome-partitioning, t: "Palindrome Partitioning", pat: backtrack, d: m, co: [] }
+- { n: 37, s: sudoku-solver, t: "Sudoku Solver", pat: backtrack, d: h, co: [] }
+- { n: 70, s: climbing-stairs, t: "Climbing Stairs", pat: dp1, d: e, co: [] }
+- { n: 198, s: house-robber, t: "House Robber", pat: dp1, d: m, co: [] }
+- { n: 91, s: decode-ways, t: "Decode Ways", pat: dp1, d: m, co: [meta] }
+- { n: 139, s: word-break, t: "Word Break", pat: dp1, d: m, co: [meta, google, amazon] }
+- { n: 300, s: longest-increasing-subsequence, t: "Longest Increasing Subsequence", pat: dp1, d: m, co: [google] }
+- { n: 152, s: maximum-product-subarray, t: "Maximum Product Subarray", pat: dp1, d: m, co: [] }
+- { n: 53, s: maximum-subarray, t: "Maximum Subarray (Kadane)", pat: dp1, d: m, co: [amazon] }
+- { n: 1143, s: longest-common-subsequence, t: "Longest Common Subsequence", pat: dp2, d: m, co: [] }
+- { n: 72, s: edit-distance, t: "Edit Distance", pat: dp2, d: m, co: [google] }
+- { n: 62, s: unique-paths, t: "Unique Paths", pat: dp2, d: m, co: [] }
+- { n: 64, s: minimum-path-sum, t: "Minimum Path Sum", pat: dp2, d: m, co: [] }
+- { n: 221, s: maximal-square, t: "Maximal Square", pat: dp2, d: m, co: [] }
+- { n: 10, s: regular-expression-matching, t: "Regular Expression Matching", pat: dp2, d: h, co: [meta, google] }
+- { n: 416, s: partition-equal-subset-sum, t: "Partition Equal Subset Sum", pat: knap, d: m, co: [apple] }
+- { n: 322, s: coin-change, t: "Coin Change", pat: knap, d: m, co: [amazon] }
+- { n: 518, s: coin-change-ii, t: "Coin Change II", pat: knap, d: m, co: [] }
+- { n: 494, s: target-sum, t: "Target Sum", pat: knap, d: m, co: [meta] }
+- { n: 474, s: ones-and-zeroes, t: "Ones and Zeroes", pat: knap, d: m, co: [] }
+- { n: 1049, s: last-stone-weight-ii, t: "Last Stone Weight II", pat: knap, d: m, co: [] }
+- { n: 279, s: perfect-squares, t: "Perfect Squares", pat: knap, d: m, co: [] }
+- { n: 309, s: best-time-to-buy-and-sell-stock-with-cooldown, t: "Buy and Sell Stock with Cooldown", pat: dp-adv, d: m, co: [] }
+- { n: 188, s: best-time-to-buy-and-sell-stock-iv, t: "Buy and Sell Stock IV", pat: dp-adv, d: h, co: [] }
+- { n: 5, s: longest-palindromic-substring, t: "Longest Palindromic Substring", pat: dp-adv, d: m, co: [amazon, microsoft] }
+- { n: 516, s: longest-palindromic-subsequence, t: "Longest Palindromic Subsequence", pat: dp-adv, d: m, co: [] }
+- { n: 312, s: burst-balloons, t: "Burst Balloons", pat: dp-adv, d: h, co: [google] }
+- { n: 1048, s: longest-string-chain, t: "Longest String Chain", pat: dp-adv, d: m, co: [google] }
+- { n: 847, s: shortest-path-visiting-all-nodes, t: "Shortest Path Visiting All Nodes (bitmask)", pat: dp-adv, d: h, co: [] }
+- { n: 337, s: house-robber-iii, t: "House Robber III (tree DP)", pat: dp-adv, d: m, co: [] }
+- { n: 55, s: jump-game, t: "Jump Game", pat: greedy, d: m, co: [amazon] }
+- { n: 45, s: jump-game-ii, t: "Jump Game II", pat: greedy, d: m, co: [] }
+- { n: 134, s: gas-station, t: "Gas Station", pat: greedy, d: m, co: [] }
+- { n: 435, s: non-overlapping-intervals, t: "Non-overlapping Intervals", pat: greedy, d: m, co: [] }
+- { n: 452, s: minimum-number-of-arrows-to-burst-balloons, t: "Minimum Arrows to Burst Balloons", pat: greedy, d: m, co: [] }
+- { n: 763, s: partition-labels, t: "Partition Labels", pat: greedy, d: m, co: [amazon] }
+- { n: 135, s: candy, t: "Candy", pat: greedy, d: h, co: [] }
+- { n: 846, s: hand-of-straights, t: "Hand of Straights", pat: greedy, d: m, co: [google] }
+- { n: 208, s: implement-trie-prefix-tree, t: "Implement Trie (Prefix Tree)", pat: trie, d: m, co: [amazon, google] }
+- { n: 211, s: design-add-and-search-words-data-structure, t: "Design Add and Search Words", pat: trie, d: m, co: [meta] }
+- { n: 212, s: word-search-ii, t: "Word Search II", pat: trie, d: h, co: [amazon, microsoft] }
+- { n: 1268, s: search-suggestions-system, t: "Search Suggestions System", pat: trie, d: m, co: [amazon] }
+- { n: 642, s: design-search-autocomplete-system, t: "Design Search Autocomplete System", pat: trie, d: h, co: [] }
+- { n: 28, s: find-the-index-of-the-first-occurrence-in-a-string, t: "First Occurrence in a String", pat: strmatch, d: e, co: [] }
+- { n: 459, s: repeated-substring-pattern, t: "Repeated Substring Pattern", pat: strmatch, d: e, co: [] }
+- { n: 214, s: shortest-palindrome, t: "Shortest Palindrome", pat: strmatch, d: h, co: [] }
+- { n: 1044, s: longest-duplicate-substring, t: "Longest Duplicate Substring", pat: strmatch, d: h, co: [] }
+- { n: 187, s: repeated-dna-sequences, t: "Repeated DNA Sequences", pat: strmatch, d: m, co: [] }
+- { n: 136, s: single-number, t: "Single Number", pat: bits, d: e, co: [] }
+- { n: 191, s: number-of-1-bits, t: "Number of 1 Bits", pat: bits, d: e, co: [] }
+- { n: 338, s: counting-bits, t: "Counting Bits", pat: bits, d: e, co: [] }
+- { n: 268, s: missing-number, t: "Missing Number", pat: bits, d: e, co: [] }
+- { n: 371, s: sum-of-two-integers, t: "Sum of Two Integers", pat: bits, d: m, co: [] }
+- { n: 204, s: count-primes, t: "Count Primes", pat: bits, d: m, co: [] }
+- { n: 50, s: powx-n, t: "Pow(x, n)", pat: bits, d: m, co: [meta] }
+- { n: 398, s: random-pick-index, t: "Random Pick Index (reservoir)", pat: random, d: m, co: [meta] }
+- { n: 528, s: random-pick-with-weight, t: "Random Pick with Weight", pat: random, d: m, co: [meta, google] }
+- { n: 382, s: linked-list-random-node, t: "Linked List Random Node", pat: random, d: m, co: [] }
+- { n: 384, s: shuffle-an-array, t: "Shuffle an Array", pat: random, d: m, co: [] }
+- { n: 307, s: range-sum-query-mutable, t: "Range Sum Query – Mutable", pat: range, d: m, co: [google] }
+- { n: 315, s: count-of-smaller-numbers-after-self, t: "Count of Smaller Numbers After Self", pat: range, d: h, co: [google] }
+- { n: 493, s: reverse-pairs, t: "Reverse Pairs", pat: range, d: h, co: [] }
+- { n: 327, s: count-of-range-sum, t: "Count of Range Sum", pat: range, d: h, co: [] }
+- { n: 146, s: lru-cache, t: "LRU Cache", pat: design-ds, d: m, co: [amazon, meta, microsoft, nvidia] }
+- { n: 460, s: lfu-cache, t: "LFU Cache", pat: design-ds, d: h, co: [amazon] }
+- { n: 706, s: design-hashmap, t: "Design HashMap", pat: design-ds, d: m, co: [] }
+- { n: 355, s: design-twitter, t: "Design Twitter", pat: design-ds, d: m, co: [amazon] }
+- { n: 1396, s: design-underground-system, t: "Design Underground System", pat: design-ds, d: m, co: [] }
+- { n: 362, s: design-hit-counter, t: "Design Hit Counter", pat: design-ds, d: m, co: [] }
+- { n: 284, s: peeking-iterator, t: "Peeking Iterator", pat: design-ds, d: m, co: [] }
+- { n: 1146, s: snapshot-array, t: "Snapshot Array", pat: design-ds, d: m, co: [google] }
+- { n: 1114, s: print-in-order, t: "Print in Order", pat: concur, d: e, co: [] }
+- { n: 1115, s: print-foobar-alternately, t: "Print FooBar Alternately", pat: concur, d: m, co: [] }
+- { n: 1188, s: design-bounded-blocking-queue, t: "Design Bounded Blocking Queue", pat: concur, d: m, co: [] }
+- { n: 1242, s: web-crawler-multithreaded, t: "Web Crawler Multithreaded", pat: concur, d: m, co: [] }
+- { n: 1226, s: the-dining-philosophers, t: "The Dining Philosophers", pat: concur, d: h, co: [] }
