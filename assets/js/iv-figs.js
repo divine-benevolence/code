@@ -133,20 +133,23 @@
     const rlw = p.rl ? (p.rlw || Math.max(22, ...p.rl.map(s => tw(s, 7.2))) + 8) : 0;
     const rrw = p.rr ? Math.max(...p.rr.map(s => tw(s, 7.4))) + 12 : 0;
     const top = (p.title ? 18 : 0) + (p.cl ? 18 : 0);
-    return { w: Math.max(rlw + nC * cw + rrw, p.title ? tw(p.title, 7) : 0) + 2, h: top + rows.length * ch + 6, cw, ch, rlw, top };
+    const xs = [0]; for (let c = 0; c < nC; c++) xs.push(xs[c] + ((p.cws && p.cws[c]) || cw));
+    return { w: Math.max(rlw + xs[nC] + rrw, p.title ? tw(p.title, 7) : 0) + 2, h: top + rows.length * ch + 6, cw, ch, rlw, top, xs };
   }
   function drawGrid(p, ox, oy, D, key) {
     const out = [], rows = p.rows || [], cls = p.cls || {}, { cw, ch, rlw, top } = D;
+    const X = c => (D.xs ? D.xs[c] : c * cw), CW = c => (D.xs ? D.xs[c + 1] - D.xs[c] : cw);
     if (p.title) out.push(v('text', { key: key + 'T', class: 'lbl', x: ox, y: oy + 8 }, p.title));
     const gx = ox + rlw, gy = oy + top;
-    (p.cl || []).forEach((s, c) => out.push(v('text', { key: key + 'cl' + c, class: 'ix', x: gx + c * cw + cw / 2, y: gy - 9 }, s)));
+    (p.cl || []).forEach((s, c) => out.push(v('text', { key: key + 'cl' + c, class: 'ix', x: gx + X(c) + CW(c) / 2, y: gy - 9 }, s)));
     (p.rl || []).forEach((s, r) => out.push(v('text', { key: key + 'rl' + r, class: 'sm end', x: gx - 7, y: gy + r * ch + ch / 2 }, s)));
-    (p.rr || []).forEach((s, r) => out.push(v('text', { key: key + 'rr' + r, class: 'sm', x: gx + (rows[r] || []).length * cw + 8, y: gy + r * ch + ch / 2 }, s)));
+    (p.rr || []).forEach((s, r) => out.push(v('text', { key: key + 'rr' + r, class: 'sm', x: gx + X((rows[r] || []).length) + 8, y: gy + r * ch + ch / 2 }, s)));
     rows.forEach((row, r) => row.forEach((val, c) => {
       const k = cls[r + ',' + c] || '';
-      out.push(v('g', { key: key + 'g' + r + '_' + c, transform: 'translate(' + (gx + c * cw) + ',' + (gy + r * ch) + ')' }, [
-        v('rect', { class: cellCls(k), x: 1, y: 1, width: cw - 2, height: ch - 2, rx: 5 }),
-        v('text', { class: 'v gv' + (/dimtxt/.test(k) ? ' dimtxt' : ''), x: cw / 2, y: ch / 2 + 1 }, fmtv(val)),
+      const w = CW(c);
+      out.push(v('g', { key: key + 'g' + r + '_' + c, transform: 'translate(' + (gx + X(c)) + ',' + (gy + r * ch) + ')' }, [
+        v('rect', { class: cellCls(k), x: 1, y: 1, width: w - 2, height: ch - 2, rx: 5 }),
+        v('text', { class: 'v gv' + (/dimtxt/.test(k) ? ' dimtxt' : '') + (p.small ? ' small' : ''), x: w / 2, y: ch / 2 + 1 }, fmtv(val)),
       ]));
     }));
     (p.arrows || []).forEach((ar, j) => {
@@ -373,7 +376,7 @@
       if (KIND[k]) kids.push(v('text', { class: 'akind' + (nf.solid ? ' on' : ''), x: 0, y: -h / 2 + 12 }, n.kl || KIND[k]));
       kids.push(v('text', { class: 'aname' + (nf.solid ? ' on' : ''), x: 0, y: KIND[k] ? 6 : 1 }, n.l));
       if (n.sub) kids.push(v('text', { class: 'sm mid', x: 0, y: h / 2 + 12 }, n.sub));
-      out.push(v('g', { key: key + 'N' + n.id, class: 'n anode', style: 'transform:translate(' + x + 'px,' + y + 'px)' }, kids));
+      out.push(v('g', { key: key + 'N' + n.id, class: 'n anode' + (n.c === 'dim' ? ' dim' : ''), style: 'transform:translate(' + x + 'px,' + y + 'px)' }, kids));
     });
     (p.pkts || []).forEach(pk => {
       if (!by[pk.a] || !by[pk.b]) return;
@@ -385,6 +388,29 @@
     return out;
   }
 
+  /* ─────────────────────────────────────── part: horizontal bars ── */
+  /* {t:'bars', items:[{l, v, c, txt}], log:true|false, max, W, lw, line:{v, l}} */
+  function measureBars(p) { const lw = p.lw || Math.max(60, ...(p.items || []).map(it => tw(it.l, 7.2))) + 12; return { w: p.W || 560, h: (p.title ? 18 : 0) + (p.items || []).length * 26 + (p.line ? 16 : 4), lw }; }
+  function drawBars(p, ox, oy, D, key) {
+    const out = [], items = p.items || [], lw = D.lw, W = (p.W || 560) - lw - (p.tw || 120), top = oy + (p.title ? 18 : 0) + (p.line ? 12 : 0);
+    if (p.title) out.push(v('text', { key: key + 'T', class: 'lbl', x: ox, y: oy + 8 }, p.title));
+    const vals = items.map(it => it.v).filter(x => isFinite(x) && x > 0);
+    const lo = p.log ? Math.min(...vals) / 2 : 0, hi = p.max || Math.max(...vals);
+    const sx = x => !isFinite(x) ? W : p.log ? Math.max(2, W * (Math.log10(x) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo))) : Math.max(2, W * x / hi);
+    items.forEach((it, i) => {
+      const y = top + i * 26, w = Math.min(W, sx(it.v)), col = (String(it.c || 'k1').match(/(\d)/) || [0, 1])[1], solid = /^k/.test(it.c || 'k1');
+      out.push(v('text', { key: key + 'l' + i, class: 'sm end', x: ox + lw - 8, y: y + 10 }, it.l));
+      out.push(v('rect', { key: key + 'b' + i, class: 'vbar ' + (solid ? 'f' : 't') + col, x: ox + lw, y: y + 1, width: w, height: 18, rx: 4 }));
+      out.push(v('text', { key: key + 'v' + i, class: 'sm', x: ox + lw + w + 6, y: y + 10 }, it.txt != null ? it.txt : fmtv(it.v)));
+    });
+    if (p.line) {
+      const x = ox + lw + sx(p.line.v);
+      out.push(v('line', { key: key + 'ln', class: 'now', x1: x, x2: x, y1: top - 10, y2: top + items.length * 26 }));
+      out.push(v('text', { key: key + 'lnl', class: 'sm', x: x + 4, y: top - 6 }, p.line.l || ''));
+    }
+    return out;
+  }
+
   /* ────────────────────────────────────────────── part: text ── */
   function measureText(p) { return { w: Math.min(720, tw(p.s || '', 7.6)), h: 22 }; }
   function drawText(p, ox, oy, D, key) { return [v('text', { key: key + 'tx', class: 'ttx', x: ox, y: oy + 11 }, p.s || '')]; }
@@ -392,7 +418,7 @@
   /* ─────────────────────────────────────────────── dispatch ── */
   const R = {
     arr: [measureArr, drawArr], grid: [measureGrid, drawGrid], kv: [measureKV, drawKV], graph: [measureGraph, drawGraph],
-    lanes: [measureLanes, drawLanes], plot: [measurePlot, drawPlot], text: [measureText, drawText], arch: [measureArch, drawArch],
+    lanes: [measureLanes, drawLanes], bars: [measureBars, drawBars], plot: [measurePlot, drawPlot], text: [measureText, drawText], arch: [measureArch, drawArch],
   };
   const norm = p => p.t === 'tree' ? Object.assign(treeToGraph(p), { id: p.id }) : p;
   function measure(p) {
@@ -461,6 +487,7 @@
     patch(this.layer, out);
   };
   F.Scene = Scene;
+  F.measure = measure;
 
   /* ─────────────────────────────────────────────── the player ── */
   const motion = () => document.documentElement.getAttribute('data-motion') || 'full';
@@ -583,6 +610,7 @@
     const f = this.frames[i];
     this.scene.show(f);
     this.scrub.value = i;
+    this.scrub.style.setProperty('--p', (this.frames.length > 1 ? 100 * i / (this.frames.length - 1) : 100) + '%');
     this.pos.textContent = (i + 1) + ' / ' + this.frames.length;
     this.note.innerHTML = '<b class="st">' + (i === this.frames.length - 1 ? 'done' : 'step ' + (i + 1)) + '</b><span>' + (f.note || '&nbsp;') + '</span>';
     if (this.lines) {

@@ -307,6 +307,7 @@ html[data-code="porcelain"] { --cb-bg: #F7F8FA; --cb-head: #EEF0F4; --cb-line: #
 figure.plate, .trace, .lab { margin: 1.8em 0; max-width: none !important; border-radius: 18px; border: 1px solid var(--line); background: var(--bg2); box-shadow: var(--shadow); overflow: hidden; font-family: var(--font-ui); position: relative; }
 figure.plate { padding: 0; }
 figure.plate .fig { padding: 14px 14px 4px; overflow-x: auto; }
+figure.plate .fig svg { display: block; margin: 0 auto; max-width: 100%; height: auto; overflow: visible; }
 figure.plate figcaption, .trace .tr-cap { font: 14px/1.5 var(--font-ui); color: var(--ink2); padding: 10px 18px 14px; border-top: 1px dashed var(--line); }
 .fg-no { font: 700 11px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--pk); margin-right: 8px; }
 .trace-head, .lab-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 18px; border-bottom: 1px solid var(--line); background: linear-gradient(90deg, color-mix(in srgb, var(--pk) 10%, var(--bg2)), var(--bg2) 60%); }
@@ -317,7 +318,11 @@ figure.plate figcaption, .trace .tr-cap { font: 14px/1.5 var(--font-ui); color: 
 .tr-ctl button:hover, .lab button.lb:hover { color: var(--ink); border-color: var(--ink3); }
 .tr-ctl button.play { background: var(--pk); border-color: var(--pk); color: #fff; min-width: 64px; }
 .tr-ctl .tr-pos { font: 500 11.5px var(--font-mono); color: var(--ink3); padding: 0 6px; min-width: 52px; text-align: center; }
-.tr-scrub { width: 100%; display: block; margin: 0; accent-color: var(--pk); height: 18px; }
+.tr-scrub { width: 100%; display: block; margin: 0; height: 6px; -webkit-appearance: none; appearance: none; cursor: pointer; border-radius: 0;
+  background: linear-gradient(to right, var(--pk) var(--p, 0%), color-mix(in srgb, var(--pk) 14%, var(--bg3)) var(--p, 0%)); }
+.tr-scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%; background: var(--pk); border: 3px solid var(--bg2); box-shadow: 0 0 0 1px var(--pk); }
+.tr-scrub::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; background: var(--pk); border: 3px solid var(--bg2); box-shadow: 0 0 0 1px var(--pk); }
+.tr-scrub:focus-visible { outline: 2px solid var(--pk); outline-offset: 2px; }
 .tr-body { display: grid; grid-template-columns: minmax(0, 1fr); }
 .tr-body.has-code { grid-template-columns: minmax(0, 1.55fr) minmax(250px, 1fr); }
 .tr-stage { padding: 12px 12px 4px; overflow-x: auto; min-height: 120px; }
@@ -366,11 +371,21 @@ html[data-motion="off"] .sv .n { transition: none; }
 .sv rect.cell.f1 + text, .sv rect.cell.f2 + text, .sv rect.cell.f3 + text, .sv rect.cell.f5 + text, .sv rect.cell.f6 + text, .sv rect.cell.f7 + text, .sv rect.cell.f8 + text, .sv rect.cell.f0 + text { fill: #fff; }
 .sv rect.cell.f4 + text { fill: #1d1500; }
 .sv .edge { fill: none; stroke: var(--line2); stroke-width: 2; transition: stroke .3s, stroke-width .3s; }
-.sv .edge.on { stroke-width: 3.2; } .sv .edge.dash { stroke-dasharray: 5 5; }
+.sv .edge.on { stroke-width: 3.2; }
+.sv .edge.on.s0 { stroke: var(--m0); }
+.sv .edge.on.s1 { stroke: var(--m1); }
+.sv .edge.on.s2 { stroke: var(--m2); }
+.sv .edge.on.s3 { stroke: var(--m3); }
+.sv .edge.on.s4 { stroke: var(--m4); }
+.sv .edge.on.s5 { stroke: var(--m5); }
+.sv .edge.on.s6 { stroke: var(--m6); }
+.sv .edge.on.s7 { stroke: var(--m7); }
+.sv .edge.on.s8 { stroke: var(--m8); } .sv .edge.dash { stroke-dasharray: 5 5; }
 .sv .edge.flow { stroke-dasharray: 6 7; animation: flow 1.1s linear infinite; }
 html[data-motion="off"] .sv .edge.flow { animation: none; }
 @keyframes flow { to { stroke-dashoffset: -26; } }
-.sv .ah { fill: var(--line2); } .sv .ah.s1 { fill: var(--m1); }
+.sv .ah { fill: var(--line2); }
+.sv .ah.f1 { fill: var(--m1); } .sv .ah.f2 { fill: var(--m2); } .sv .ah.f3 { fill: var(--m3); } .sv .ah.f4 { fill: var(--m4); } .sv .ah.f5 { fill: var(--m5); } .sv .ah.f6 { fill: var(--m6); } .sv .ah.f7 { fill: var(--m7); } .sv .ah.f8 { fill: var(--m8); }
 .sv .range { fill-opacity: .16; stroke-width: 2; rx: 9; }
 .sv .ptr path { stroke: none; }
 .sv .node circle { fill: var(--cell); stroke: var(--line2); stroke-width: 2; transition: fill .3s, stroke .3s; }
@@ -391,7 +406,8 @@ html[data-motion="off"] .sv .edge.flow { animation: none; }
 .lab-stat { padding: 9px 12px; border-radius: 11px; background: var(--bg3); border: 1px solid var(--line); }
 .lab-stat b { display: block; font: 700 18px/1.2 var(--font-mono); color: var(--k, var(--ink)); }
 .lab-stat span { font-size: 12px; color: var(--ink3); }
-.lab-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.lab-fig { overflow-x: auto; }
+.lab-fig svg { display: block; margin: 0 auto; max-width: 100%; height: auto; overflow: visible; }
 .lab-note { font-size: 13px; color: var(--ink2); margin: 10px 0 0; line-height: 1.5; }
 .lab .bug-code { font: 13px/1.6 var(--font-mono); background: var(--cb-bg); color: var(--cb-ink); border-radius: 12px; border: 1px solid var(--cb-line); padding: 8px 0; overflow-x: auto; }
 .lab .bug-code div { padding: 0 14px 0 44px; position: relative; white-space: pre; cursor: pointer; }
