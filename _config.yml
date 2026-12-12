@@ -1,35 +1,127 @@
-title: "ML Coding 101 — Package-by-Package Reference"
-baseurl: "/codes"
+title: "Code — The Interview Guide"
+short_title: "Code"
+description: "The definitive guide to big-tech coding, system-design and ML interviews: 20 coding patterns drawn as live traces (two pointers, sliding window, bisection, knapsack, greedy, graphs…), system design from back-of-the-envelope to LLM serving, ML coding from scratch, the go-to code toolbox, interviews in the AI era, a company casebook with spotlights on Apple, NVIDIA, OpenAI and Anthropic, and model-optimization interviews. Edition of December 2026."
+baseurl: "/code"
 url: "https://divine-benevolence.github.io"
+edition: "December 2026"
+updated: "December 2026"
+repo: "https://github.com/divine-benevolence/code"
+
 markdown: kramdown
 highlighter: rouge
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: "highlight"
+    span:
+      line_numbers: false
+    block:
+      line_numbers: false
 
 plugins:
   - jekyll-relative-links
 
+relative_links:
+  enabled: true
+  collections: false
+
+include:
+  - README.md
+
+exclude:
+  - tools/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .github/
+  - node_modules/
+  - CLAUDE.md
+  - LICENSE
+
+# Navigation. Entries with url "" are part headers (`k` = the part's colour slot 0–8).
+# `n` is the short label shown in the contents; `ch: true` marks a chapter
+# (it gets the tape, read tracking and the pager). The LAST entry must be the
+# Sources page — tools/check_site.py enforces it.
 navigation:
-  - title: "01 — NumPy"
-    url: "/01_numpy"
-  - title: "02 — OpenCV"
-    url: "/02_opencv"
-  - title: "03 — Matplotlib"
-    url: "/03_matplotlib"
-  - title: "04 — tqdm"
-    url: "/04_tqdm"
-  - title: "05 — TorchVision"
-    url: "/05_torchvision"
-  - title: "06 — TorchAO"
-    url: "/06_torchao"
-  - title: "07 — TorchMetrics"
-    url: "/07_torchmetrics"
-  - title: "08 — Weights & Biases"
-    url: "/08_wandb"
-  - title: "09 — MLflow"
-    url: "/09_mlflow"
-  - title: "10 — Ultralytics"
-    url: "/10_ultralytics"
-  - title: "11 — TensorRT"
-    url: "/11_tensorrt"
+  - { title: "Home", url: "/", n: "~" }
+  - { title: "0 · Orientation", url: "", k: 0 }
+  - { title: "The Interview Map", url: "/00_the_interview_map", n: "00", ch: true }
+  - { title: "The Problem-Solving Loop", url: "/01_the_problem_solving_loop", n: "01", ch: true }
+  - { title: "I · Coding Patterns", url: "", k: 1 }
+  - { title: "Python for Interviews", url: "/02_python_for_interviews", n: "02", ch: true }
+  - { title: "Arrays, Hashing & Prefix Sums", url: "/03_arrays_hashing_prefix_sums", n: "03", ch: true }
+  - { title: "Two Pointers", url: "/04_two_pointers", n: "04", ch: true }
+  - { title: "Sliding Window", url: "/05_sliding_window", n: "05", ch: true }
+  - { title: "Binary Search & Bisection", url: "/06_binary_search", n: "06", ch: true }
+  - { title: "Stacks & Monotonic Structures", url: "/07_stacks_and_monotonic", n: "07", ch: true }
+  - { title: "Linked Lists", url: "/08_linked_lists", n: "08", ch: true }
+  - { title: "Heaps & Top-K", url: "/09_heaps_and_top_k", n: "09", ch: true }
+  - { title: "Intervals & Sweep Line", url: "/10_intervals_and_sweep", n: "10", ch: true }
+  - { title: "Trees & BSTs", url: "/11_trees", n: "11", ch: true }
+  - { title: "Graphs: BFS, DFS & Topological Sort", url: "/12_graphs_traversal", n: "12", ch: true }
+  - { title: "Shortest Paths, MST & Union-Find", url: "/13_shortest_paths_and_union_find", n: "13", ch: true }
+  - { title: "Backtracking", url: "/14_backtracking", n: "14", ch: true }
+  - { title: "DP I: Foundations, 1D & 2D", url: "/15_dp_foundations", n: "15", ch: true }
+  - { title: "DP II: The Knapsack Family", url: "/16_dp_knapsack", n: "16", ch: true }
+  - { title: "DP III: Intervals, Bitmasks, Trees & States", url: "/17_dp_advanced", n: "17", ch: true }
+  - { title: "Greedy & Exchange Arguments", url: "/18_greedy", n: "18", ch: true }
+  - { title: "Tries & String Algorithms", url: "/19_tries_and_strings", n: "19", ch: true }
+  - { title: "Bits, Math & Randomness", url: "/20_bits_math_randomness", n: "20", ch: true }
+  - { title: "Range Queries: Fenwick & Segment Trees", url: "/21_range_queries", n: "21", ch: true }
+  - { title: "II · Design in Code", url: "", k: 2 }
+  - { title: "Design-a-Data-Structure", url: "/22_design_a_data_structure", n: "22", ch: true }
+  - { title: "Object-Oriented & Low-Level Design", url: "/23_object_oriented_design", n: "23", ch: true }
+  - { title: "Concurrency in Interviews", url: "/24_concurrency", n: "24", ch: true }
+  - { title: "III · System Design", url: "", k: 3 }
+  - { title: "The System Design Framework", url: "/25_system_design_framework", n: "25", ch: true }
+  - { title: "Back-of-the-Envelope Estimation", url: "/26_back_of_the_envelope", n: "26", ch: true }
+  - { title: "Load Balancing, Caching & CDNs", url: "/27_caching_and_load_balancing", n: "27", ch: true }
+  - { title: "Storage, Replication & Sharding", url: "/28_data_storage_and_sharding", n: "28", ch: true }
+  - { title: "Queues, Streams & Rate Limiting", url: "/29_async_queues_and_rate_limits", n: "29", ch: true }
+  - { title: "Reliability, Consensus & Observability", url: "/30_reliability_and_consistency", n: "30", ch: true }
+  - { title: "The Classic Designs Casebook", url: "/31_classic_designs", n: "31", ch: true }
+  - { title: "ML System Design", url: "/32_ml_system_design", n: "32", ch: true }
+  - { title: "LLM & GenAI System Design", url: "/33_llm_system_design", n: "33", ch: true }
+  - { title: "IV · ML Coding", url: "", k: 4 }
+  - { title: "Classic ML from Scratch", url: "/34_classic_ml_from_scratch", n: "34", ch: true }
+  - { title: "Neural Nets from Scratch", url: "/35_neural_nets_from_scratch", n: "35", ch: true }
+  - { title: "Transformers from Scratch", url: "/36_transformers_from_scratch", n: "36", ch: true }
+  - { title: "Vision & Detection Coding", url: "/37_vision_coding", n: "37", ch: true }
+  - { title: "Numerical & Performance Coding", url: "/38_numerical_and_performance", n: "38", ch: true }
+  - { title: "V · The Toolbox", url: "", k: 5 }
+  - { title: "NumPy", url: "/toolbox/numpy", n: "T1", ch: true }
+  - { title: "OpenCV", url: "/toolbox/opencv", n: "T2", ch: true }
+  - { title: "Matplotlib", url: "/toolbox/matplotlib", n: "T3", ch: true }
+  - { title: "tqdm", url: "/toolbox/tqdm", n: "T4", ch: true }
+  - { title: "TorchVision", url: "/toolbox/torchvision", n: "T5", ch: true }
+  - { title: "TorchAO", url: "/toolbox/torchao", n: "T6", ch: true }
+  - { title: "TorchMetrics", url: "/toolbox/torchmetrics", n: "T7", ch: true }
+  - { title: "Weights & Biases", url: "/toolbox/wandb", n: "T8", ch: true }
+  - { title: "MLflow", url: "/toolbox/mlflow", n: "T9", ch: true }
+  - { title: "Ultralytics", url: "/toolbox/ultralytics", n: "T10", ch: true }
+  - { title: "TensorRT", url: "/toolbox/tensorrt", n: "T11", ch: true }
+  - { title: "VI · What's Coming Next", url: "", k: 6 }
+  - { title: "Interviews in the AI Era", url: "/39_interviews_in_the_ai_era", n: "39", ch: true }
+  - { title: "Drills: AI-Assisted, Debugging & Review Rounds", url: "/40_ai_era_drills", n: "40", ch: true }
+  - { title: "VII · Company Casebook", url: "", k: 7 }
+  - { title: "Sample Questions Across Big Tech", url: "/41_big_tech_question_bank", n: "41", ch: true }
+  - { title: "Spotlight: Apple & NVIDIA", url: "/42_apple_and_nvidia", n: "42", ch: true }
+  - { title: "Spotlight: OpenAI & Anthropic", url: "/43_openai_and_anthropic", n: "43", ch: true }
+  - { title: "Behavioral & Project Deep-Dives", url: "/44_behavioral_and_deep_dives", n: "44", ch: true }
+  - { title: "VIII · Model Optimization", url: "", k: 8 }
+  - { title: "The Concept Round", url: "/45_model_optimization_concepts", n: "45", ch: true }
+  - { title: "Coding Drills", url: "/46_model_optimization_coding", n: "46", ch: true }
+  - { title: "System Design for Optimization", url: "/47_model_optimization_design", n: "47", ch: true }
+  - { title: "+ · Instruments", url: "", k: 0 }
+  - { title: "Pattern Atlas", url: "/atlas", n: "◇" }
+  - { title: "Problem Bank", url: "/problems", n: "✓" }
+  - { title: "Study Plans", url: "/plans", n: "▦" }
+  - { title: "The Lab Bench", url: "/labs", n: "⚗" }
+  - { title: "Complexity Cheat Sheet", url: "/cheatsheet", n: "O" }
+  - { title: "Sources & Further Reading", url: "/sources", n: "§" }
 
 defaults:
   - scope:
