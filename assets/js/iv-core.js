@@ -65,7 +65,7 @@
   /* ═══════════════════════════════ 04 · two pointers ═══════════════════════════════ */
   T.twoSumSorted = {
     title: 'Two pointers from both ends — pair with a target sum', ch: '04',
-    inputs: [{ k: 'nums', l: 'sorted nums', def: '1, 3, 4, 6, 8, 11, 14, 17', type: 'ints' }, { k: 'target', l: 'target', def: '18', type: 'int' }],
+    inputs: [{ k: 'nums', l: 'sorted nums', def: '1, 3, 4, 6, 8, 11, 14, 17', type: 'ints' }, { k: 'target', l: 'target', def: '19', type: 'int' }],
     code: ['def two_sum_sorted(nums, target):', '    lo, hi = 0, len(nums) - 1', '    while lo < hi:', '        s = nums[lo] + nums[hi]', '        if s == target:', '            return lo, hi', '        if s < target:', '            lo += 1        # need a bigger sum', '        else:', '            hi -= 1        # need a smaller sum', '    return None'],
     gen({ nums, target }) {
       const a = nums.slice().sort((x, y) => x - y), f = fr(); let lo = 0, hi = a.length - 1;
@@ -95,10 +95,9 @@
         if (a[mid] === 0) { [a[lo], a[mid]] = [a[mid], a[lo]]; f.add('a[mid] = 0 → swap it to the 0-zone; both lo and mid move on.', 5, P()); lo++; mid++; }
         else if (a[mid] === 1) { f.add('a[mid] = 1 → already in the right zone; just move mid.', 8, P()); mid++; }
         else { [a[mid], a[hi]] = [a[hi], a[mid]]; f.add('a[mid] = 2 → swap it to the end; hi shrinks. mid stays: the value that came back is unseen.', 10, P()); hi--; }
-        f.add('', 3, P());
       }
       f.add('mid passed hi: nothing unseen is left. One pass, O(1) extra space.', 3, P());
-      f.result = a; return f.filter(x => x.note !== '' || x === f[f.length - 1]).concat([]).map(x => x) && Object.assign(f.filter(x => x.note !== ''), { result: a });
+      f.result = a; return f;
     }
   };
 
@@ -226,15 +225,17 @@
     gen({ vals }) {
       vals = vals.slice(0, 8); const n = vals.length, f = fr(), next = range(n).map(i => i + 1 < n ? i + 1 : -1);
       let prev = -1, cur = n ? 0 : -1, nxt = -1;
+      const flipped = {};
       const P = () => {
-        const nodes = vals.map((v, i) => ({ id: 'n' + i, x: 60 + i * 86, y: 70, l: String(v), c: i === cur ? 'k1' : i === prev ? 'k2' : i === nxt ? 'k4' : 'q0', tag: [i === prev ? 'prev' : '', i === cur ? 'cur' : '', i === nxt ? 'nxt' : ''].filter(Boolean).join(' · ') }));
-        nodes.push({ id: 'nil', x: 60 + n * 86, y: 70, l: '∅', c: 'q0', sq: true, tag: cur === -1 && prev >= 0 ? '' : '' });
-        nodes.push({ id: 'nil0', x: -26, y: 70, l: '∅', c: 'q0', sq: true });
-        const edges = [];
-        next.forEach((j, i) => { const to = j === -1 ? (i < (prev === -1 ? 0 : 0) ? 'nil0' : (j === -1 && i === n - 1 && next[i] === -1 && vals.length && isFlipped(i) ? 'nil0' : 'nil')) : 'n' + j; edges.push({ a: 'n' + i, b: to, dir: 1, c: isFlipped(i) ? 2 : 0, bend: isFlipped(i) ? -26 : 0 }); });
-        return [{ t: 'graph', id: 'g', W: 60 + n * 86 + 60, H: 130, r: 22, nodes, edges }];
+        const nodes = vals.map((v, i) => ({ id: 'n' + i, x: 110 + i * 86, y: 80, l: String(v), c: i === cur ? 'k1' : i === prev ? 'k2' : i === nxt ? 'k4' : 'q0', tag: [i === prev ? 'prev' : '', i === cur ? 'cur' : '', i === nxt ? 'nxt' : ''].filter(Boolean).join(' · ') }));
+        nodes.push({ id: 'nilR', x: 110 + n * 86, y: 80, l: '∅', c: 'q0', sq: true });
+        nodes.push({ id: 'nilL', x: 24, y: 80, l: '∅', c: 'q0', sq: true });
+        /* an arrow that still points right is drawn straight; a flipped one arcs back left in red */
+        const edges = next.map((j, i) => flipped[i]
+          ? { a: 'n' + i, b: j === -1 ? 'nilL' : 'n' + j, dir: 1, c: 2, bend: -24 }
+          : { a: 'n' + i, b: j === -1 ? 'nilR' : 'n' + j, dir: 1, c: 0 });
+        return [{ t: 'graph', id: 'g', W: 110 + n * 86 + 50, H: 140, r: 22, nodes, edges }];
       };
-      const flipped = {}; const isFlipped = i => !!flipped[i];
       f.add('Each node points right. We walk once, flipping one arrow per step; <code>nxt</code> remembers where the rest of the list is.', 2, P());
       while (cur !== -1) {
         nxt = next[cur]; f.add(`Save nxt = ${nxt === -1 ? 'None' : vals[nxt]} before we lose it.`, 4, P());
@@ -261,7 +262,7 @@
       });
       const W = Math.max(...pos.map(p => p[0])) + 50, H = 150 + Math.max(70, L * 13) + 40;
       let slow = 0, fast = 0, phase = 1;
-      const P = (c) => [{ t: 'graph', id: 'g', W, H, r: 19, nodes: range(n).map(i => ({ id: 'n' + i, x: pos[i][0], y: pos[i][1] + 10, l: String(i), c: (c && c[i]) || (i === slow && i === fast ? 'k3' : i === slow ? 'k1' : i === fast ? 'k2' : 'q0'), tag: [i === slow ? '🐢 slow' : '', i === fast ? '🐇 fast' : ''].filter(Boolean).join(' ') })), edges: range(n).map(i => ({ a: 'n' + i, b: 'n' + nxt(i), dir: 1, c: i === n - 1 ? 7 : 0 })) }];
+      const P = (c) => [{ t: 'graph', id: 'g', W, H, r: 19, nodes: range(n).map(i => ({ id: 'n' + i, x: pos[i][0], y: pos[i][1] + 10, l: String(i), c: (c && c[i]) || (i === slow && i === fast ? 'k3' : i === slow ? 'k1' : i === fast ? 'k2' : 'q0'), tag: i === slow && i === fast ? 'slow = fast' : i === slow ? 'slow' : i === fast ? 'fast' : '' })), edges: range(n).map(i => ({ a: 'n' + i, b: 'n' + nxt(i), dir: 1, c: i === n - 1 ? 7 : 0 })) }];
       f.add(`A list of ${n} nodes whose tail links back to node ${entry}. Slow moves 1 step, fast moves 2.`, 2, P());
       for (let g = 0; g < 4 * n; g++) {
         slow = nxt(slow); fast = nxt(nxt(fast)); f.add(`slow → ${slow}, fast → ${fast}.`, 4, P());
