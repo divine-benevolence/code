@@ -1,12 +1,16 @@
 ---
-title: "Chapter 11 — TensorRT"
+title: "TensorRT"
+description: "Building and running TensorRT engines: ONNX export, FP16, INT8 and FP8 builds, dynamic shapes, and the pitfalls of engine portability."
+related:
+  - { id: nv-libs, why: "cuDNN, cuBLAS, NCCL and TensorRT in context." }
+  - { id: nv-stack, why: "The NVIDIA inference stack." }
 ---
-
-[← Back to Table of Contents](./README.md)
 
 # TensorRT — Maximum Inference Performance
 
 > *"When milliseconds matter, TensorRT delivers."*
+
+<figure class="plate" data-plate="trtbuild"><div class="fig"></div><figcaption><b>From PyTorch to an engine.</b> Export to ONNX, let the builder fuse layers and pick kernels for one GPU and precision, and ship the resulting engine, which is tied to the GPU model and TensorRT version that built it.</figcaption></figure>
 
 ## Installation
 
@@ -439,9 +443,10 @@ config.profiling_verbosity = trt.ProfilingVerbosity.DETAILED
 | Manual TRT API for YOLO | `ultralytics export format=engine` | Much simpler, same speed |
 | CPU preprocessing | GPU preprocessing pipeline | End-to-end optimization |
 
----
+## References
 
-[← Previous: Chapter 10 — Ultralytics](./10_ultralytics.md) · [← Back to Table of Contents](./README.md)
+| Source | What it covers |
+|---|---|
+| [NVIDIA TensorRT documentation](https://docs.nvidia.com/deeplearning/tensorrt/) | Builder, precisions, dynamic shapes and the runtime |
 
----
-*Last updated: May 2026*
+**Next:** [Interviews in the AI Era →](../39_interviews_in_the_ai_era.md)

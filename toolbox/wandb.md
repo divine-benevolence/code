@@ -1,12 +1,15 @@
 ---
-title: "Chapter 8 — Weights & Biases"
+title: "Weights & Biases"
+description: "Experiment tracking with Weights & Biases: logging, configs, artefacts, sweeps and comparing runs."
+related:
+  - { id: swe-obs, why: "Logging, monitoring and observability." }
 ---
-
-[← Back to Table of Contents](./README.md)
 
 # Weights & Biases — Experiment Tracking That Scales
 
 > *"If you didn't log it, it didn't happen."*
+
+<figure class="plate" data-plate="runs"><div class="fig"></div><figcaption><b>Compare runs, not final numbers.</b> One run per configuration, logged with its hyperparameters, so curves can be compared and the best run traced back to its exact settings.</figcaption></figure>
 
 ## Installation
 
@@ -278,9 +281,10 @@ wandb.log({'lr_finder': wandb.Table(
 | Forget `wandb.finish()` | Always finish or use context manager | Proper cleanup |
 | Log every step for slow metrics | Log expensive metrics every N steps | Performance |
 
----
+## References
 
-[← Previous: Chapter 7 — TorchMetrics](./07_torchmetrics.md) · **Next: [Chapter 9 — MLflow →](./09_mlflow.md)**
+| Source | What it covers |
+|---|---|
+| [Weights & Biases documentation](https://docs.wandb.ai/) | Runs, artefacts, sweeps and reports |
 
----
-*Last updated: May 2026*
+**Next:** [MLflow →](mlflow.md)

@@ -1,12 +1,16 @@
 ---
-title: "Chapter 5 — TorchVision"
+title: "TorchVision"
+description: "Pretrained models, the v2 transforms API, datasets and detection utilities in TorchVision."
+related:
+  - { id: pt-cnn, why: "CNNs in PyTorch." }
+  - { id: od-nms, why: "Detection post-processing, which torchvision.ops implements." }
 ---
-
-[← Back to Table of Contents](./README.md)
 
 # TorchVision — Models, Transforms & Datasets
 
 > *"Don't rewrite the data pipeline. TorchVision already did it better."*
+
+<figure class="plate" data-plate="transforms"><div class="fig"></div><figcaption><b>A transforms pipeline.</b> Augmentations first, then the dtype conversion, then normalisation with the statistics the pretrained model was trained with. The v2 API transforms boxes and masks together with the image.</figcaption></figure>
 
 ## Installation
 
@@ -352,9 +356,10 @@ def predict_with_tta(model, img, n_augments=5):
 | `num_workers=0` | `num_workers=8, pin_memory=True` | 2-3x faster loading |
 | `ImageFolder` with no augmentation | `TrivialAugmentWide()` | Free accuracy boost |
 
----
+## References
 
-[← Previous: Chapter 4 — tqdm](./04_tqdm.md) · **Next: [Chapter 6 — TorchAO →](./06_torchao.md)**
+| Source | What it covers |
+|---|---|
+| [TorchVision documentation](https://pytorch.org/vision/stable/) | Models, transforms v2, datasets and ops |
 
----
-*Last updated: May 2026*
+**Next:** [TorchAO →](torchao.md)

@@ -1,0 +1,32 @@
+# Sources used to write the site that are not in a chapter's References table:
+# research consulted for the AI-era and company chapters, the tools the site is built with,
+# and the material the Toolbox grew from. tools/build_sources.py merges these into sources.md.
+
+consulted:
+  - ["[Fortune, 19 May 2025, Anthropic's ban on AI in applications](https://fortune.com/2025/05/19/ai-company-anthropic-chatbots-banned-hiring-job-applicants-communication/)", "Anthropic's earlier policy", "39"]
+  - ["[ITPro, Anthropic and AI in job applications](https://www.itpro.com/uk/technology/artificial-intelligence/anthropic-job-applications-ai)", "Anthropic's candidate guidance", "39"]
+  - ["[TechRadar, Meta to let candidates use AI in job interviews](https://www.techradar.com/pro/meta-is-going-to-let-candidates-use-ai-in-job-interviews)", "Meta's AI-enabled round", "39"]
+  - ["[HR Grapevine, Meta trialling an AI-assisted interview process (1 Aug 2025)](https://www.hrgrapevine.com/us/content/article/2025-08-01-meta-trialling-ai-assisted-interview-process-for-new-coding-hires)", "Meta's pilot", "39"]
+  - ["[CoderPad, AI in the interview is not cheating, according to Meta](https://coderpad.io/blog/hiring-developers/ai-in-the-interview-is-not-cheating-it-is-the-job-according-to-meta/)", "Meta's AI-enabled round environment", "39"]
+  - ["[Prepfully, Meta AI-assisted coding interview guide](https://prepfully.com/interview-guides/meta-ai-assisted-coding-interview.md)", "Candidate-reported format of Meta's pilot", "39"]
+  - ["[Entrepreneur, Google and McKinsey reintroduce in-person interviews](https://www.entrepreneur.com/business-news/google-mckinsey-reintroduce-in-person-interviews-due-to-ai/496041)", "In-person rounds at Google, McKinsey and others", "39"]
+  - ["[Exponent, Anthropic infrastructure software engineer interview guide](https://www.tryexponent.com/guides/anthropic-infrastructure-software-engineer-interview)", "Anthropic's 55-minute infrastructure screen", "43"]
+  - ["[Yale SOM Career Development, Anthropic interview process (May 2026)](https://cdo.som.yale.edu/blog/2026/05/18/get-a-job-at-anthropic-interview-process-and-top-questions/)", "CodeSignal and Replit in Anthropic's process", "43"]
+  - ["[Exponent, OpenAI interview process](https://www.tryexponent.com/blog/openai-interview-process)", "OpenAI's reported stages", "43"]
+  - ["[Harvard FAS Career Services, How to get and ace interviews at OpenAI (April 2025)](https://careerservices.fas.harvard.edu/blog/2025/04/07/how-to-get-and-ace-interviews-at-openai/)", "OpenAI's reported stages and timeline", "43"]
+  - ["[DEV Community, The OpenAI loop tests a view on AI, not just your coding bar](https://dev.to/fourleaf/the-openai-loop-tests-a-view-on-ai-not-just-your-coding-bar-3mk0)", "Questions about views on AI", "43"]
+  - ["[Exponent, NVIDIA interview process](https://www.tryexponent.com/blog/nvidia-interview-process)", "NVIDIA's reported stages", "42"]
+  - ["[Glassdoor, NVIDIA Senior Developer Technology Engineer interview questions](https://www.glassdoor.co.uk/Interview/NVIDIA-Senior-Developer-Technology-Engineer-Interview-Questions-EI_IE7633.0,6_KO7,43.htm)", "Candidate-reported CUDA questions", "42"]
+  - ["[DataInterview, Shopify software engineer interview](https://www.datainterview.com/blog/shopify-software-engineer-interview)", "Shopify's AI-enabled pair programming", "39"]
+  - ["[Levels.fyi, Google's interview process for software engineers](https://www.levels.fyi/blog/google-software-engineer-interview-process.html)", "Google's process", "41"]
+  - ["[Exponent, Meta software engineer interview guide](https://www.tryexponent.com/guides/meta-software-engineer-interview)", "Meta's process as reported", "41"]
+
+built_with:
+  - ["[Jekyll](https://jekyllrb.com/) and [GitHub Pages](https://pages.github.com/)", "Static site generation and hosting"]
+  - ["[kramdown](https://kramdown.gettalong.org/) and [Rouge](https://github.com/rouge-ruby/rouge)", "Markdown and syntax highlighting"]
+  - ["[jekyll-relative-links](https://github.com/benbalter/jekyll-relative-links)", "Links between chapters written as .md files"]
+  - ["[NumPy](https://numpy.org/)", "Every printed output in the chapters, produced by tools/run_snippets.py"]
+  - ["[Node.js](https://nodejs.org/)", "tools/test_labs.js, which checks the labs against the chapters"]
+  - ["[Playwright](https://playwright.dev/)", "Screenshot checks of pages, traces and labs"]
+  - ["[LeetCode](https://leetcode.com/problemset/)", "Problem numbers, titles and links in the ladders and the Problem Bank"]
+  - ["[ML Coding 101 (the original version of this repository)](https://github.com/divine-benevolence/code)", "The package chapters that became Part V, the Toolbox"]

@@ -1,12 +1,16 @@
 ---
-title: "Chapter 1 — NumPy"
+title: "NumPy"
+description: "Arrays, indexing, broadcasting, memory layout and the vectorised patterns ML code relies on: the go-to NumPy snippets."
+related:
+  - { id: vec, why: "Vectorization, the deep guide to the ideas behind NumPy speed." }
+  - { id: prog-perf, why: "Profiling Python before optimising it." }
 ---
-
-[← Back to Table of Contents](./README.md)
 
 # NumPy — The Foundation of Everything
 
 > *"If you can express it as a NumPy operation, you probably shouldn't write a loop."*
+
+<figure class="plate" data-plate="broadcast"><div class="fig"></div><figcaption><b>Broadcasting.</b> Shapes are aligned from the right and size-1 dimensions are stretched without copying: the rule behind most vectorised ML code, and behind most shape bugs.</figcaption></figure>
 
 ## Installation
 
@@ -310,9 +314,11 @@ mmap.flush()  # write to disk
 | `dtype` default (float64) | Explicit `dtype=np.float32` | Half the memory |
 | `np.concatenate` for stacking | `np.stack` for new dim | Semantically clearer |
 
----
+## References
 
-[← Back to Table of Contents](./README.md) · **Next: [Chapter 2 — OpenCV →](./02_opencv.md)**
+| Source | What it covers |
+|---|---|
+| [NumPy documentation](https://numpy.org/doc/stable/) | The reference for every function used here |
+| [NumPy, broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html) | The broadcasting rules |
 
----
-*Last updated: May 2026*
+**Next:** [OpenCV →](opencv.md)

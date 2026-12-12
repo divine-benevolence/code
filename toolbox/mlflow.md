@@ -1,12 +1,15 @@
 ---
-title: "Chapter 9 — MLflow"
+title: "MLflow"
+description: "The open-source ML lifecycle: tracking runs, the model registry, packaging and serving with MLflow."
+related:
+  - { id: swe-obs, why: "Logging, monitoring and observability." }
 ---
-
-[← Back to Table of Contents](./README.md)
 
 # MLflow — Open-Source ML Lifecycle Management
 
 > *"From experiment to production in one platform."*
+
+<figure class="plate" data-plate="runs"><div class="fig"></div><figcaption><b>Tracked runs.</b> Each run records parameters, metrics and artefacts, so models in the registry can be traced back to the run, the data and the code that produced them.</figcaption></figure>
 
 ## Installation
 
@@ -284,9 +287,10 @@ def compare_models(run_id_1, run_id_2):
 | Flat experiment structure | Nested runs for sweeps | Cleaner UI |
 | Forgetting to end runs | Context manager `with start_run()` | No orphaned runs |
 
----
+## References
 
-[← Previous: Chapter 8 — Weights & Biases](./08_wandb.md) · **Next: [Chapter 10 — Ultralytics →](./10_ultralytics.md)**
+| Source | What it covers |
+|---|---|
+| [MLflow documentation](https://mlflow.org/docs/latest/) | Tracking, models, registry and serving |
 
----
-*Last updated: May 2026*
+**Next:** [Ultralytics →](ultralytics.md)

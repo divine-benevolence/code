@@ -1,0 +1,37 @@
+---
+layout: null
+permalink: /assets/data/search.json
+---
+{%- comment -%} Search index: every page and its h2/h3 sections, every pattern, problem and lab. {%- endcomment -%}
+{%- assign first = true -%}{%- assign htags = "h2,h3" | split: "," -%}
+[
+{%- for item in site.navigation -%}{%- if item.url != "" -%}
+  {%- if item.url == "/" -%}{%- assign path = "README.md" -%}{%- assign href = "/" -%}{%- else -%}{%- assign path = item.url | remove_first: "/" | append: ".md" -%}{%- assign href = item.url | append: ".html" -%}{%- endif -%}
+  {%- assign pg = site.pages | where: "path", path | first -%}
+  {%- unless first %},{% endunless %}{%- assign first = false %}
+{"kind":"{% if item.ch %}page{% else %}tool{% endif %}","t":{{ item.title | jsonify }},"n":{{ item.n | jsonify }},"u":{{ href | jsonify }},"s":{{ pg.description | default: "" | truncate: 140 | jsonify }}}
+  {%- if pg and item.url != "/" and item.url != "/sources" and item.url != "/problems" -%}
+    {%- assign html = pg.content | markdownify -%}
+    {%- for tag in htags -%}
+      {%- assign open = '<' | append: tag | append: ' id="' -%}{%- assign close = '</' | append: tag | append: '>' -%}
+      {%- assign chunks = html | split: open -%}
+      {%- for chunk in chunks offset: 1 -%}
+        {%- assign hid = chunk | split: '"' | first -%}
+        {%- assign htext = chunk | split: close | first | remove_first: hid | remove_first: '">' | strip_html | replace: "&amp;", "&" | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | strip -%}
+        {%- unless htext contains "Check Yourself" or htext contains "References" or htext contains "Key Takeaways" or htext contains "Problem Ladder" -%}
+,{"kind":"sec","t":{{ htext | jsonify }},"n":{{ item.n | jsonify }},"u":{{ href | append: "#" | append: hid | jsonify }},"s":{{ item.title | jsonify }}}
+        {%- endunless -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}{%- endfor -%}
+{%- for p in site.data.patterns -%}
+,{"kind":"pat","t":{{ p.n | jsonify }},"n":{{ p.ch | slice: 0, 2 | jsonify }},"u":{{ "/atlas.html#p-" | append: p.id | jsonify }},"s":{{ p.w | truncate: 120 | jsonify }},"k":{{ p.cues | join: " " | append: " " | append: p.id | jsonify }}}
+{%- endfor -%}
+{%- for r in site.data.problems -%}{%- assign pat = site.data.patterns | where: "id", r.pat | first -%}
+,{"kind":"prob","t":{{ r.n | append: ". " | append: r.t | jsonify }},"n":{{ r.d | upcase | jsonify }},"u":{{ "https://leetcode.com/problems/" | append: r.s | append: "/" | jsonify }},"s":{{ pat.n | jsonify }},"k":{{ r.co | join: " " | append: " " | append: r.pat | jsonify }}}
+{%- endfor -%}
+{%- for lab in site.data.labs -%}
+,{"kind":"lab","t":{{ lab.name | jsonify }},"n":{{ lab.ch | slice: 0, 2 | jsonify }},"u":{{ "/labs.html#lab-" | append: lab.id | jsonify }},"s":{{ lab.what | truncate: 120 | jsonify }}}
+{%- endfor %}
+]

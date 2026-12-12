@@ -1,12 +1,16 @@
 ---
-title: "Chapter 10 — Ultralytics"
+title: "Ultralytics"
+description: "Training, validating, exporting and running YOLO detectors with the Ultralytics package, and reading its results objects."
+related:
+  - { id: od, why: "Object Detection, the deep guide." }
+  - { id: od-nms, why: "NMS and post-processing." }
 ---
-
-[← Back to Table of Contents](./README.md)
 
 # Ultralytics — YOLO Made Simple
 
 > *"From zero to object detection in 3 lines of code."*
+
+<figure class="plate" data-plate="detect"><div class="fig"></div><figcaption><b>What a detection result holds.</b> <code>results[0].boxes</code> gives <code>xyxy</code> boxes in pixel coordinates of the original image, with a confidence and a class index for each.</figcaption></figure>
 
 ## Installation
 
@@ -332,9 +336,10 @@ model.train(data='coco128.yaml', epochs=10)
 | Manual NMS post-processing | Built-in NMS via `iou` param | Already optimized |
 | `model('image')` for production | `model.predict(image, verbose=False)` | Less overhead |
 
----
+## References
 
-[← Previous: Chapter 9 — MLflow](./09_mlflow.md) · **Next: [Chapter 11 — TensorRT →](./11_tensorrt.md)**
+| Source | What it covers |
+|---|---|
+| [Ultralytics documentation](https://docs.ultralytics.com/) | Train, val, predict and export modes |
 
----
-*Last updated: May 2026*
+**Next:** [TensorRT →](tensorrt.md)

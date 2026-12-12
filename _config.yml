@@ -1,6 +1,6 @@
 title: "Code — The Interview Guide"
 short_title: "Code"
-description: "The definitive guide to big-tech coding, system-design and ML interviews: 20 coding patterns drawn as live traces (two pointers, sliding window, bisection, knapsack, greedy, graphs…), system design from back-of-the-envelope to LLM serving, ML coding from scratch, the go-to code toolbox, interviews in the AI era, a company casebook with spotlights on Apple, NVIDIA, OpenAI and Anthropic, and model-optimization interviews. Edition of December 2026."
+description: "The definitive guide to big-tech coding, system-design and ML interviews: the coding patterns drawn as live traces (two pointers, sliding window, bisection, knapsack, greedy, graphs…), system design from back-of-the-envelope to LLM serving, ML coding from scratch, the go-to code toolbox, interviews in the AI era, a company casebook with spotlights on Apple, NVIDIA, OpenAI and Anthropic, and model-optimization interviews. Edition of December 2026."
 baseurl: "/code"
 url: "https://divine-benevolence.github.io"
 edition: "December 2026"

@@ -1,0 +1,15 @@
+---
+layout: null
+permalink: /assets/data/patterns.json
+---
+{
+  "site": {{ site.title | jsonify }},
+  "url": {{ site.url | append: site.baseurl | jsonify }},
+  "edition": {{ site.edition | jsonify }},
+  "patterns": [
+{%- for p in site.data.patterns %}
+    {"id": {{ p.id | jsonify }}, "name": {{ p.n | jsonify }}, "chapter": {{ site.url | append: site.baseurl | append: "/" | append: p.ch | append: ".html" | jsonify }}, "cues": {{ p.cues | jsonify }}, "move": {{ p.w | jsonify }}, "cost": {{ p.c | jsonify }}, "trace": {{ p.trace | default: "" | jsonify }}, "problems": [{% assign rs = site.data.problems | where: "pat", p.id %}{% for r in rs %}{"n": {{ r.n }}, "title": {{ r.t | jsonify }}, "level": {{ r.d | jsonify }}, "companies": {{ r.co | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+  ],
+  "labs": {{ site.data.labs | jsonify }}
+}

@@ -353,6 +353,7 @@
     };
     [pq, pp, pd, pc, ps].forEach(function (el) { if (el) el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', pbPaint); });
     var hq = /[?&]pat=([^&]+)/.exec(location.search); if (hq && pp) pp.value = decodeURIComponent(hq[1]);
+    var hc = /[?&]co=([^&]+)/.exec(location.search); if (hc && pc) pc.value = decodeURIComponent(hc[1]);
     pbPaint();
   }
 })();
