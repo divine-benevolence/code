@@ -629,3 +629,5 @@ details.cobox summary { cursor: pointer; padding: 11px 0; font: 15px/1.4 var(--f
 details.cobox summary b { color: var(--ink); margin-right: 4px; }
 details.cobox[open] { padding-bottom: 10px; }
 details.cobox table.ladder { margin: .2em 0 .4em; }
+.template > ol, .template > ul, .template > p { margin: .8em 1.1em .9em 2.4em; }
+.template > p { margin-left: 1.1em; }
