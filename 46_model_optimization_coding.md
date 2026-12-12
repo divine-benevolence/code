@@ -316,7 +316,7 @@ How much of the activation range is moved into the weights. α = 0 leaves the ac
 | Hao Wu et al., "Integer Quantization for Deep Learning Inference: Principles and Empirical Evaluation", NVIDIA, 2020 | Calibration methods and INT8 accumulation |
 | Yoshua Bengio, Nicholas Léonard and Aaron Courville, "Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation", 2013 | The straight-through estimator |
 | Elias Frantar et al., "GPTQ", *ICLR* 2023 | Column-wise quantization with Cholesky-based error compensation |
-| Mingjie Sun et al., "A Simple and Effective Pruning Approach for Large Language Models (Wanda)", *ICLR* 2024 | The |W|·‖X‖ pruning score |
+| Mingjie Sun et al., "A Simple and Effective Pruning Approach for Large Language Models (Wanda)", *ICLR* 2024 | The \|W\|·‖X‖ pruning score |
 | Asit Mishra et al., "Accelerating Sparse Deep Neural Networks", 2021 | 2:4 structured sparsity |
 | Guangxuan Xiao et al., "SmoothQuant", *ICML* 2023 | Activation smoothing |
 | Geoffrey Hinton, Oriol Vinyals and Jeff Dean, "Distilling the Knowledge in a Neural Network", 2015 | Temperature and the T² factor |

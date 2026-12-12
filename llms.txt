@@ -1,0 +1,30 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+A guide for people preparing for coding, system-design and ML interviews at large technology companies and AI labs, and for agents that help them. Part I teaches the coding patterns (each with cues, a template, a step-through trace and a problem ladder); Part II design in code; Part III system design from estimates to LLM serving; Part IV ML coding from scratch in NumPy; Part V a toolbox of library snippets; Part VI how interviews are changing in the AI era; Part VII a company casebook (Google, Meta, Amazon, Microsoft, Apple, NVIDIA, OpenAI, Anthropic), with formats cited from public and candidate-reported sources; Part VIII model-optimization interviews. Code blocks with printed output were executed when the site was built.
+
+## Machine-readable
+
+- [patterns.json]({{ site.url }}{{ site.baseurl }}/assets/data/patterns.json): {{ site.data.patterns | size }} patterns with their cues, defining move, cost, chapter and problems; {{ site.data.labs | size }} labs.
+- [search.json]({{ site.url }}{{ site.baseurl }}/assets/data/search.json): every chapter, section, pattern, problem and lab.
+
+## How to approach an unseen coding problem (procedure an agent can follow)
+
+1. Restate the problem; ask for input sizes, value ranges and edge cases (empty, duplicates, negative numbers).
+2. Use the input size to choose the target complexity (n ≤ 20 → exponential; n ≤ 10^3 → O(n^2); n ≤ 10^6 → O(n log n) or O(n)).
+3. Match cues to patterns with patterns.json (for example "contiguous subarray" → sliding window or prefix sums; "k largest" → heap).
+4. State the approach and its complexity before coding; code it; trace a small example by hand; test edge cases.
+5. Discuss follow-ups: scale, streaming input, concurrency, memory limits.
+
+## Chapters
+{% for item in site.navigation %}{% if item.url != "" and item.url != "/" %}
+- [{{ item.n }} · {{ item.title }}]({{ site.url }}{{ site.baseurl }}{{ item.url }}.html){% endif %}{% endfor %}
+
+## Patterns (id · name · cost: the move)
+{% for p in site.data.patterns %}
+- {{ p.id }} · [{{ p.n }}]({{ site.url }}{{ site.baseurl }}/{{ p.ch }}.html) · {{ p.c }}: {{ p.w }}{% endfor %}

@@ -1,12 +1,13 @@
 ---
-title: "Chapter 3 — Matplotlib"
+title: "Matplotlib"
+description: "Figures, axes and the object-oriented API: training curves, image grids, heatmaps and publication-quality plots."
 ---
-
-[← Back to Table of Contents](./README.md)
 
 # Matplotlib — Publication-Quality Visualization
 
 > *"A plot is worth a thousand print statements."*
+
+<figure class="plate" data-plate="anatomy"><div class="fig"></div><figcaption><b>Anatomy of a plot.</b> A Figure contains Axes; each Axes owns its lines, markers, ticks and labels. Using <code>fig, ax = plt.subplots()</code> and calling methods on <code>ax</code> keeps multi-panel figures under control.</figcaption></figure>
 
 ## Installation
 
@@ -372,9 +373,10 @@ def plot_roc(fpr, tpr, auc_score):
 | `plt.imshow(cv2_img)` directly | Convert BGR→RGB first | Color channels swapped |
 | Manual subplot spacing | `plt.tight_layout()` | Auto-fixes overlaps |
 
----
+## References
 
-[← Previous: Chapter 2 — OpenCV](./02_opencv.md) · **Next: [Chapter 4 — tqdm →](./04_tqdm.md)**
+| Source | What it covers |
+|---|---|
+| [Matplotlib documentation](https://matplotlib.org/stable/) | The object-oriented API, styles and examples |
 
----
-*Last updated: May 2026*
+**Next:** [tqdm →](tqdm.md)

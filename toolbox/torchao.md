@@ -1,12 +1,16 @@
 ---
-title: "Chapter 6 — TorchAO"
+title: "TorchAO"
+description: "Quantization, sparsity and low-precision training for PyTorch models with torchao, and how to measure the speed-up honestly."
+related:
+  - { id: q, why: "Quantization, the deep guide." }
+  - { id: mo, why: "The Model Optimization Atlas." }
 ---
-
-[← Back to Table of Contents](./README.md)
 
 # TorchAO — Quantization & Optimization for PyTorch
 
 > *"Make your model 2-4x faster without retraining."*
+
+<figure class="plate" data-plate="aoflow"><div class="fig"></div><figcaption><b>The torchao workflow.</b> Quantize the module in place (for example INT4 weight-only), compile it so the quantized kernels are fused, then measure tokens per second and memory on the target GPU.</figcaption></figure>
 
 ## Installation
 
@@ -263,9 +267,10 @@ def profile_memory(model, input_shape=(32, 3, 224, 224)):
 | Quantize during training | Quantize trained model (PTQ) | Simpler, usually sufficient |
 | Same quantization for all layers | `autoquant` per-layer | Better accuracy/speed |
 
----
+## References
 
-[← Previous: Chapter 5 — TorchVision](./05_torchvision.md) · **Next: [Chapter 7 — TorchMetrics →](./07_torchmetrics.md)**
+| Source | What it covers |
+|---|---|
+| [torchao on GitHub](https://github.com/pytorch/ao) | Quantization, sparsity and float8 APIs |
 
----
-*Last updated: May 2026*
+**Next:** [TorchMetrics →](torchmetrics.md)

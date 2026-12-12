@@ -1,12 +1,13 @@
 ---
-title: "Chapter 4 — tqdm"
+title: "tqdm"
+description: "Progress bars for loops, nested training loops, pandas and async code, with live metrics in the bar."
 ---
-
-[← Back to Table of Contents](./README.md)
 
 # tqdm — Progress Bars Done Right
 
 > *"Always know how long your training run has left."*
+
+<figure class="plate" data-plate="progress"><div class="fig"></div><figcaption><b>Nested progress bars.</b> An outer bar per epoch and an inner bar per batch; <code>leave=False</code> clears the inner bar and <code>set_postfix</code> shows live metrics such as the loss.</figcaption></figure>
 
 ## Installation
 
@@ -258,9 +259,10 @@ def train_ddp(rank, model, dataloader, ...):
 | No `leave=False` on inner bars | `leave=False` for inner bars | Clean output |
 | Wrapping generator without `total` | Always pass `total=len(...)` | Shows percentage |
 
----
+## References
 
-[← Previous: Chapter 3 — Matplotlib](./03_matplotlib.md) · **Next: [Chapter 5 — TorchVision →](./05_torchvision.md)**
+| Source | What it covers |
+|---|---|
+| [tqdm on GitHub](https://github.com/tqdm/tqdm) | Usage, nested bars and integrations |
 
----
-*Last updated: May 2026*
+**Next:** [TorchVision →](torchvision.md)

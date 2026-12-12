@@ -1,12 +1,15 @@
 ---
-title: "Chapter 2 — OpenCV"
+title: "OpenCV"
+description: "Reading, converting, resizing, filtering and drawing on images with OpenCV, with the colour-order and dtype traps that cause most bugs."
+related:
+  - { id: vision, why: "The Vision guide: what the pixels feed into." }
 ---
-
-[← Back to Table of Contents](./README.md)
 
 # OpenCV — Computer Vision Swiss Army Knife
 
 > *"90% of vision preprocessing is OpenCV. Learn it once, use it everywhere."*
+
+<figure class="plate" data-plate="channels"><div class="fig"></div><figcaption><b>An image as OpenCV sees it.</b> <code>cv2.imread</code> returns an <code>(H, W, 3)</code> uint8 array in <b>BGR</b> order. Convert to RGB before passing it to a model or plotting library that expects RGB.</figcaption></figure>
 
 ## Installation
 
@@ -331,9 +334,10 @@ def center_crop(img, crop_size):
 | Hardcoded codec strings | `cv2.VideoWriter_fourcc(*'mp4v')` | Cross-platform |
 | Drawing on original | `img.copy()` then draw | Preserves source |
 
----
+## References
 
-[← Previous: Chapter 1 — NumPy](./01_numpy.md) · **Next: [Chapter 3 — Matplotlib →](./03_matplotlib.md)**
+| Source | What it covers |
+|---|---|
+| [OpenCV documentation](https://docs.opencv.org/4.x/) | Image I/O, colour conversion, geometric transforms, filtering |
 
----
-*Last updated: May 2026*
+**Next:** [Matplotlib →](matplotlib.md)

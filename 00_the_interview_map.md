@@ -62,7 +62,7 @@ Before every loop, ask the recruiter one question: *"Which rounds allow AI tools
 The guide has nine parts. Read them in order if you have time; otherwise pick a route.
 
 <div class="cards">
-<a class="card c1" href="03_arrays_hashing_prefix_sums.html"><span class="k">Part I · 19 chapters</span><h4>Coding patterns</h4><p>Every pattern drawn as a live trace you can step through and edit, with a template, the variants and a problem ladder.</p></a>
+<a class="card c1" href="02_python_for_interviews.html"><span class="k">Part I · 20 chapters</span><h4>Coding patterns</h4><p>Every pattern drawn as a live trace you can step through and edit, with a template, the variants and a problem ladder.</p></a>
 <a class="card c6" href="22_design_a_data_structure.html"><span class="k">Part II · 3 chapters</span><h4>Design in code</h4><p>LRU-style data structures, object-oriented and low-level design, concurrency.</p></a>
 <a class="card c3" href="25_system_design_framework.html"><span class="k">Part III · 9 chapters</span><h4>System design</h4><p>A framework, estimation, the building blocks, a casebook of classic designs, then ML and LLM systems.</p></a>
 <a class="card c5" href="34_classic_ml_from_scratch.html"><span class="k">Part IV · 5 chapters</span><h4>ML coding</h4><p>k-means to attention from scratch in NumPy, plus vision post-processing and numerically stable kernels.</p></a>

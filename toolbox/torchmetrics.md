@@ -1,12 +1,16 @@
 ---
-title: "Chapter 7 — TorchMetrics"
+title: "TorchMetrics"
+description: "Correct, distributed-safe metrics for PyTorch: classification, detection and custom metrics with update and compute."
+related:
+  - { id: metrics, why: "The Metrics guide: what each number means." }
+  - { id: od-metrics, why: "Detection metrics: AP and mAP." }
 ---
-
-[← Back to Table of Contents](./README.md)
 
 # TorchMetrics — Reliable Metrics for PyTorch
 
 > *"If you can't measure it, you can't improve it."*
+
+<figure class="plate" data-plate="confusion"><div class="fig"></div><figcaption><b>A confusion matrix and the metrics read from it.</b> Rows are true classes and columns are predictions; accuracy is the diagonal over the total, recall reads along a row and precision down a column.</figcaption></figure>
 
 ## Installation
 
@@ -325,9 +329,10 @@ for epoch in range(100):
 | One metric instance for train+val | Separate instances | State contamination |
 | Manual DDP metric sync | TorchMetrics auto-sync | Less boilerplate, correct |
 
----
+## References
 
-[← Previous: Chapter 6 — TorchAO](./06_torchao.md) · **Next: [Chapter 8 — Weights & Biases →](./08_wandb.md)**
+| Source | What it covers |
+|---|---|
+| [TorchMetrics documentation](https://lightning.ai/docs/torchmetrics/stable/) | Metric classes, functional API and distributed behaviour |
 
----
-*Last updated: May 2026*
+**Next:** [Weights & Biases →](wandb.md)
