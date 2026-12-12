@@ -1,0 +1,13 @@
+{%- comment -%} Problem ladder for a chapter: {% include ladder.html pats="two-ptr partition" %}
+Rows come from _data/problems.yml, easy → hard; ticks are shared with the Problem Bank. {%- endcomment -%}
+{%- assign ps = include.pats | split: " " -%}{%- assign lv = "e,m,h" | split: "," -%}
+<table class="ladder">
+<thead><tr><th class="ck" title="Solved">✓</th><th>#</th><th>Problem</th><th>Level</th><th>Pattern</th><th>Seen in reports at</th></tr></thead>
+<tbody>
+{%- for d in lv -%}{%- for pid in ps -%}{%- assign pat = site.data.patterns | where: "id", pid | first -%}{%- assign rows = site.data.problems | where: "pat", pid | where: "d", d -%}
+{%- for r in rows %}
+<tr data-id="lc{{ r.n }}"><td class="ck"><input type="checkbox" aria-label="Mark {{ r.t | escape }} solved"></td><td class="num">{{ r.n }}</td><td><a href="https://leetcode.com/problems/{{ r.s }}/" rel="noopener">{{ r.t }}</a></td><td><span class="d {{ r.d }}">{{ r.d | upcase }}</span></td><td>{{ pat.n }}</td><td class="co">{{ r.co | join: " · " }}</td></tr>
+{%- endfor -%}{%- endfor -%}{%- endfor %}
+</tbody>
+</table>
+<p class="ladder-note">Ticks are saved in this browser and shared with the <a href="{{ '/problems.html' | relative_url }}?pat={{ ps | first }}">Problem Bank</a>. Company names mark problems that appear in public candidate reports; they are indicative, not a leak or a guarantee.</p>
