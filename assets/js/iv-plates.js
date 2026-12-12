@@ -130,9 +130,9 @@
     steps: [
       { note: 'Write: POST a long URL. Reads will outnumber writes 100:1, so design the read path first and keep the write path simple.', hot: { 'u>api': 1 }, pkts: [{ id: 'p', a: 'u', b: 'api', t: .7, c: 1, l: 'POST long-url' }] },
       { note: 'Each API server leases a block of IDs (say 10 000) from the allocator, so it mints IDs locally with no coordination per request.', hot: { 'api>id': 5 }, lit: { id: 'k5' }, pkts: [{ id: 'p', a: 'api', b: 'id', t: .6, c: 5, l: 'lease' }] },
-      { note: 'ID 125 000 017 in base 62 is “8sV5b” — 7 characters cover 62⁷ ≈ 3.5 × 10¹² links.', hot: {}, lit: { api: 'k5' }, subs: { api: '125000017 → 8sV5b' } },
+      { note: 'ID 125 000 017 in base 62 is “8sudj” — 7 characters cover 62⁷ ≈ 3.5 × 10¹² links.', hot: {}, lit: { api: 'k5' }, subs: { api: '125000017 → 8sudj' } },
       { note: 'Store code → URL in a key-value store. No joins, no transactions: a single-key put.', hot: { 'api>kv': 3 }, lit: { kv: 'k3' }, pkts: [{ id: 'p', a: 'api', b: 'kv', t: .8, c: 3, l: 'PUT' }] },
-      { note: 'Read: GET /8sV5b. Popular links follow a power law, so a small LRU cache absorbs most reads.', hot: { 'u>api': 1, 'api>ca': 3 }, lit: { ca: 'k3' }, pkts: [{ id: 'g', a: 'api', b: 'ca', t: .8, c: 3, l: 'hit' }] },
+      { note: 'Read: GET /8sudj. Popular links follow a power law, so a small LRU cache absorbs most reads.', hot: { 'u>api': 1, 'api>ca': 3 }, lit: { ca: 'k3' }, pkts: [{ id: 'g', a: 'api', b: 'ca', t: .8, c: 3, l: 'hit' }] },
       { note: 'Answer 302 (not 301) if you need click analytics: a 301 is cached by the browser and you never see the repeat visits.', hot: { 'u>api': 4 }, pkts: [{ id: 'g', a: 'u', b: 'api', t: .2, c: 4, l: '302 Location' }] },
     ],
   });
