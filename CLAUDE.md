@@ -53,3 +53,10 @@ fresh interpreter, so it must define everything it uses.
   `iv-figs.js` — the trace and plate renderer; `iv-plates.js` — plates and animated stories; `iv-labs.js` — labs;
   `iv-ui.js` — chrome, search, progress and trackers; `assets/css/trace.css` — the design system.
 - `redirects/` — stubs that send the old `01_numpy.html` … `11_tensorrt.html` URLs to `toolbox/`.
+
+## Footer bar and search tags
+
+- `assets/js/footbar.js` adds Star, Bookmark, Share, Cite and the visitor count after the feedback link. The file is the same
+  in every guide: change it everywhere at once.
+- `_includes/seo.html` writes the canonical address, preview card and citation tags. The preview picture is
+  `assets/social.png` (1200 × 630, a screenshot of the home page): retake it after a redesign.
