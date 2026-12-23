@@ -1,0 +1,67 @@
+# The Big Picture: one card per stop. h heading, p paragraphs, go links [label, page]. Drawing: assets/js/bigpic.js.
+- h: "A board and a clock"
+  p: ["A stranger asks you a question, and for forty-five minutes they watch how you think. That is an interview for a programmer.", "We take one small question about a shop and stay with it all day. Around the clock you see everything that can grow out of it."]
+  go: [["The interview map", 00_the_interview_map]]
+- h: "The question"
+  p: ["Eight prices and a gift card for 50. Which two things use it up exactly? You could start to write at once. Better to <strong>ask first</strong>.", "May I take the same thing twice? Is there always an answer? How many things can there be? The last question already decides which solution will do."]
+  go: [["The problem-solving loop", 01_the_problem_solving_loop]]
+- h: "Try every pair"
+  p: ["The simple way: the first with all the others, then the second with all the others. There are 28 pairs, and the eleventh fits: 31 and 19.", "Say this out loud, even if you know something better. It is correct, and it shows that you have understood the question."]
+  go: [["The problem-solving loop", 01_the_problem_solving_loop]]
+- h: "A million things"
+  p: ["With eight things anything is quick. With a million there are 500 billion pairs. At a hundred million pairs a second that is 83 minutes. Looking at each thing once takes a hundredth of a second.", "That is what programmers mean by <strong>O(n²)</strong> and <strong>O(n)</strong>: not how fast, but how it grows."]
+  go: [["Cheat sheet", cheatsheet], ["Back of the envelope", 26_back_of_the_envelope]]
+- h: "Remember what you saw"
+  p: ["At the 19 you do not have to look for a partner. You only ask: have I seen a 31 already? If you write everything down in a notebook that opens at the right page, one look is enough. That notebook is a <strong>hash map</strong>.", "Now 6 looks do the job."]
+  go: [["Arrays, hashing and prefix sums", 03_arrays_hashing_prefix_sums]]
+- h: "Seven lines"
+  p: ["Only now do you write. If the idea is clear, the code is short. The notebook is called <code>seen</code>, and the marked line is the whole trick.", "Good names and the right container from the toolbox save more time than fast typing."]
+  go: [["Python for interviews", 02_python_for_interviews]]
+- h: "Try to break it"
+  p: ["Before the other person does it, you look for the mean cases yourself: two things for 25, just one, an empty shop, a price below zero.", "The case with only one thing is the trap. It works because we look first and write down afterwards. Otherwise 25 would find itself."]
+  go: [["Drills", 40_ai_era_drills], ["The problem bank", problems]]
+- h: "If they are in order"
+  p: ["Then the question changes a little. If the prices are sorted, you need no notebook: one finger on the cheapest, one on the dearest. Too much? The right one moves in. Too little? The left one does. After 6 sums it is done.", "Order is worth a lot. With order you can also halve again and again until only one is left."]
+  go: [["Two pointers", 04_two_pointers], ["Binary search", 06_binary_search], ["Intervals", 10_intervals_and_sweep]]
+- h: "Only neighbours"
+  p: ["The most things side by side for at most 80? You push a window over the row and pull in its left edge whenever it gets too dear. Here it is 4 things for 78.", "The same idea, once through and never back, is in many other questions. Sometimes a pile helps to remember what is still open."]
+  go: [["Sliding window", 05_sliding_window], ["Stacks", 07_stacks_and_monotonic]]
+- h: "As many as you like"
+  p: ["Suddenly there are 256 possible shopping bags, and each new thing doubles that. Two of them cost exactly 50.", "You can try them all and turn back early. Or you notice that you keep answering the same small question, and write the answers down. That is <strong>dynamic programming</strong>."]
+  go: [["Backtracking", 14_backtracking], ["Dynamic programming", 15_dp_foundations], ["Knapsack", 16_dp_knapsack], ["Advanced DP", 17_dp_advanced], ["Greedy", 18_greedy]]
+- h: "The way there"
+  p: ["A town map is a net of points and roads. From home you go out in rings: everything one step away, then two. The shop is 10 steps away, and no way is shorter.", "Family trees, friends and tasks that depend on each other are such nets as well. The hard part is to notice it."]
+  go: [["Graphs", 12_graphs_traversal], ["Shortest paths", 13_shortest_paths_and_union_find], ["Trees", 11_trees], ["Linked lists", 08_linked_lists]]
+- h: "Always the cheapest"
+  p: ["If things keep coming and going and you always want the cheapest, you need not sort everything each time. A <strong>heap</strong> keeps just enough order: the cheapest is on top.", "For special questions there are special shelves: for beginnings of words, for sums over a stretch, for single bits."]
+  go: [["Heaps", 09_heaps_and_top_k], ["Tries and strings", 19_tries_and_strings], ["Bits and chance", 20_bits_math_randomness], ["Range queries", 21_range_queries]]
+- h: "Two tills"
+  p: ["Now two sell at the same time. Both read that there are 5 left, both write 4. Two are sold, but only one is missing on paper.", "When several work with the same thing, reading and writing have to belong together. The forty-five minutes are over."]
+  go: [["Design a data structure", 22_design_a_data_structure], ["Object-oriented design", 23_object_oriented_design], ["Concurrency", 24_concurrency]]
+- h: "For everybody"
+  p: ["The next hour, a new board. The same shop, but for the whole world. Now it is about boxes and arrows: a porter who shares out the work, a cache for what is asked often, a store and its copy.", "At each box you ask: what if there are too many? What if it breaks?"]
+  go: [["The framework", 25_system_design_framework], ["Caching", 27_caching_and_load_balancing], ["Storage", 28_data_storage_and_sharding], ["Queues", 29_async_queues_and_rate_limits], ["Reliability", 30_reliability_and_consistency], ["Classic designs", 31_classic_designs]]
+- h: "On an envelope"
+  p: ["How many computers does it take? Nobody expects it to be exact. 100 million questions a day are about 1,157 a second, and three times that at the busiest time. If each leaves 200 bytes behind, it makes 7.3 terabytes a year.", "Four lines, and you know which of the boxes really matter."]
+  go: [["Back-of-the-envelope estimation", 26_back_of_the_envelope]]
+- h: "What else might they like?"
+  p: ["The shop wants to suggest something. From ten million things a quick, rough model picks some hundred, and a slow, careful one puts those in order.", "The tricky part is what happens afterwards: people click on what they are shown, and the model learns from exactly that."]
+  go: [["ML system design", 32_ml_system_design], ["LLM system design", 33_llm_system_design]]
+- h: "Build it yourself"
+  p: ["For jobs with machine learning you also write the clever part by hand. This one turns three marks into three chances that add up to one: 0.67, 0.24 and 0.09.", "Taking off the largest number first changes nothing in the result, but without it, large numbers would break the computer's arithmetic."]
+  go: [["Classic ML", 34_classic_ml_from_scratch], ["Neural nets", 35_neural_nets_from_scratch], ["Transformers", 36_transformers_from_scratch], ["Vision", 37_vision_coding], ["Numerics", 38_numerical_and_performance]]
+- h: "The tool board"
+  p: ["In real work you rarely build everything yourself. These eleven tools turn up again and again, for arrays, pictures, charts, models and keeping records.", "You need not know them by heart. You should know what each is for."]
+  go: [["NumPy", toolbox/numpy], ["OpenCV", toolbox/opencv], ["Matplotlib", toolbox/matplotlib], ["TorchVision", toolbox/torchvision], ["TensorRT", toolbox/tensorrt], ["All of them", 00_the_interview_map]]
+- h: "Make it small"
+  p: ["The model should run on a telephone. So its numbers are rounded to a few steps: 0.37 becomes 4, and from the 4 comes back 0.41. Almost the same, with an eighth of the room.", "But first you ask what is really short. Otherwise you save at the wrong end."]
+  go: [["The concept round", 45_model_optimization_concepts], ["Coding drills", 46_model_optimization_coding], ["Design", 47_model_optimization_design]]
+- h: "A helper beside you"
+  p: ["In some interviews you may now use an AI. Here it suggests three lines that look good. With a single thing for 25 they answer (0, 0): the same thing, sold twice.", "What is judged then is whether you notice. For that you need everything you saw before."]
+  go: [["Interviews in the AI era", 39_interviews_in_the_ai_era], ["Drills", 40_ai_era_drills]]
+- h: "And you?"
+  p: ["At the end nobody asks about prices. They want to know how you work: a real story, in which you decided something and learned something.", "What each company cares about most differs. That a true story beats a learned one does not."]
+  go: [["Behavioral", 44_behavioral_and_deep_dives], ["Big tech questions", 41_big_tech_question_bank], ["Apple and NVIDIA", 42_apple_and_nvidia], ["OpenAI and Anthropic", 43_openai_and_anthropic]]
+- h: "The whole day"
+  p: ["One question about eight prices, and around it a whole trade. Nobody solves everything here in forty-five minutes, and nobody expects it.", "What stays the same everywhere: ask, start simply, count, improve, check. The rest is practice."]
+  go: [["Pattern Atlas", atlas], ["Problem Bank", problems], ["Study plans", plans], ["Lab Bench", labs]]

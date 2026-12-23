@@ -1,0 +1,181 @@
+# Each chapter told to a ten-year-old. Shown at the end of the page by _includes/ten.html. Key: file name. a: paragraphs, t: something to try.
+big_picture:
+  a: ["Someone gives you a puzzle and watches how you solve it. They do not only want the answer. They want to see whether you ask questions, whether you start simply, and whether you check at the end.", "This one puzzle is about a gift card and eight prices. From it grows everything that programmers have to know."]
+  t: "Write eight prices on notes. Which two make 50? Now with twenty notes: which trick helps you not to try every pair?"
+00_the_interview_map:
+  a: ["If you want to join a football team, you do not only shoot at the goal. You run, you pass, you play together, and somebody talks to you. Each test looks at something else.", "It is the same when someone wants to work as a programmer. Whoever knows which tests there are can practise for each of them."]
+  t: "Think up three small tests for the job of the best breakfast maker. What does each of them show, and what does it not show?"
+01_the_problem_solving_loop:
+  a: ["With a hard puzzle, quick people do not start faster. They do the same six things each time: ask, try an example, take the simple way, look for a trick, write it down, check.", "If you know these steps, you are never quite stuck. You always know what comes next."]
+  t: "Take a riddle and say each of the six steps out loud while you solve it. At which one did you want to skip ahead?"
+02_python_for_interviews:
+  a: ["A cook does not search for the knife. It hangs where it always hangs, and they know which one is for bread. This makes them quick, not running about.", "A programming language has such tools ready as well: a list, a notebook, a pile that keeps itself in order. You have to know which one does what."]
+  t: "Look into a kitchen drawer. For each thing, say in one sentence what it does best. Which one could you do without?"
+03_arrays_hashing_prefix_sums:
+  a: ["You are looking for two cards that make ten together. You can compare every card with every other. Or you lay each card down in a place where you find it again at once.", "Then a seven only asks: is there a three already? One look, and you know."]
+  t: "Shuffle cards from 1 to 9 and turn them over one by one. Put each on its place in a row. When do you find a pair that makes ten?"
+04_two_pointers:
+  a: ["Children stand in a row by height. You want two who together are exactly three metres. Put one finger on the smallest, one on the tallest.", "Too much together? Then the tallest fits with nobody, and the finger moves on. So each step rules out one child, and you are done quickly."]
+  t: "Lay ten numbers in order and look for two that make a certain sum, with one finger at each end. How many steps did it take?"
+05_sliding_window:
+  a: ["You look at a long fence through a cardboard frame. You push the right side on until something gets in that does not belong. Then you pull in the left side until it is good again.", "So you go along the fence only once and still see every stretch that matters."]
+  t: "Write twenty letters in a row. Find the longest piece in which no letter comes twice, with two pencils as edges."
+06_binary_search:
+  a: ["I am thinking of a number up to a hundred. You ask: is it more than fifty? Each answer throws away half. After seven questions you have it, always.", "This works with everything that changes from no to yes only once. For example: from which height does the egg break?"]
+  t: "Look up a word in a paper dictionary, always opening it in the middle of what is left. Count how often you had to open it."
+07_stacks_and_monotonic:
+  a: ["In a pile of plates you always take the top one. That is good for remembering what you have started and must still finish: the last one opened gets closed first.", "It also helps with the question of who sees the next taller child in front of them."]
+  t: "Stand up books of different heights in a row. For each, find the next taller one to the right. Can you do it by walking along only once?"
+08_linked_lists:
+  a: ["In a treasure hunt each note says where the next one is. If you lose a note, all that follow are lost as well.", "So if you want to change something, you first remember where it goes on, and only then you write a new address on the note."]
+  t: "Hide five notes, each pointing to the next one. Now put a sixth in the middle. Which note do you have to change first?"
+09_heaps_and_top_k:
+  a: ["You want the three best drawings of a hundred. You need not put all in order. Keep just three on the table, with the weakest in front.", "Each new one only has to beat that one. If it does, it takes its place."]
+  t: "Turn over playing cards one by one and always keep only the three highest. How often did you have to swap in the whole pack?"
+10_intervals_and_sweep:
+  a: ["How many children were at the party at the same time? Write down when each came and when each went. Then go along the time: one comes, plus one; one goes, minus one.", "The highest number in between is the answer. You only have to sort first."]
+  t: "Write down for one day when the lamps at home go on and off. How many were on at once at most?"
+11_trees:
+  a: ["How many people are in your family tree? You ask your parents: how many are above you? They ask theirs. Everyone only adds up what they hear and adds themselves.", "Nobody needs to see the whole tree. The answer comes down by itself."]
+  t: "Find out how deep a folder on the computer goes, or a real branch. Ask at each fork only: which side is deeper?"
+12_graphs_traversal:
+  a: ["A rumour spreads in school. First your friends know it, then their friends, then theirs. It goes in rings. Who is in which ring is how far away they are from you.", "You can search a maze like that too. Or you go down one passage to the end and turn back."]
+  t: "Draw a maze on squared paper and write in each square how many steps it is from the start. What do you see at the exit?"
+13_shortest_paths_and_union_find:
+  a: ["If all roads were equally long, counting would be enough. But some are longer. So you always go on from the place that is nearest to you so far. Nothing can get there faster later.", "And if you only want to know whether two islands are connected, you give each group a captain and ask who that is."]
+  t: "Measure three ways to a friend's house, with the time for each part. Is the way with the fewest turns the quickest one?"
+14_backtracking:
+  a: ["In a maze you put your hand on a wall, go in, and if it is a dead end, you go back to the last fork and take the other way.", "Solving a sudoku is the same. The trick is to notice early that it will not work. Then you save the whole rest of the way."]
+  t: "Put four queens on a 4 by 4 board so that none can take another. How often did you have to go back?"
+15_dp_foundations:
+  a: ["In how many ways can you climb ten stairs, one or two at a time? Too hard at once. But if you know it for eight and for nine, you only have to add.", "So you begin quite small, write every answer down, and never work it out twice."]
+  t: "Count the ways for 1, 2, 3, 4 and 5 stairs. Do you see how each number comes from the two before it?"
+16_dp_knapsack:
+  a: ["Your rucksack holds only five kilos. What do you take so that it is worth the most? With each thing there are two possibilities: in or out.", "You make a table: with this many things and this much room, that is the best. In the end the answer is in the last corner."]
+  t: "Weigh six things and give each points for how much you want it. What is the best bag for two kilos? Could you prove it?"
+17_dp_advanced:
+  a: ["Sometimes one number is not enough to say where you are. In a game you also have to know what you are carrying, or which rooms you have already seen.", "If you write down exactly what matters, and nothing else, the big question falls apart into small ones again."]
+  t: "Stop in the middle of a board game. What must you write down so that you could go on tomorrow in exactly the same way?"
+18_greedy:
+  a: ["If you always take the largest coin that still fits, you quickly have the right change. With our coins this is even the best way. With others it can go wrong.", "So always taking the best at once is quick, but you must be able to say why it is right."]
+  t: "Imagine coins of 1, 3 and 4. Pay 6, always with the largest that fits. How many coins? Can it be done with fewer?"
+19_tries_and_strings:
+  a: ["If you type “ca”, the telephone suggests cat, car and cake. It keeps words like a tree: c, then a, then it branches. Words that begin alike share the way.", "And if you are searching for a word in a text, you do not start from the beginning after each mistake. You remember what already fitted."]
+  t: "Write ten words as a tree in which common beginnings are written only once. How many letters did you save?"
+20_bits_math_randomness:
+  a: ["With ten fingers you can count to ten. But if up or down counts differently for each finger, you get to 1,023. Computers count like this.", "In this way of writing there are funny tricks. For example, put everything together that comes twice, and only the single one is left."]
+  t: "Count to 31 with one hand: thumb 1, then 2, 4, 8, 16. What does your hand show at 19?"
+21_range_queries:
+  a: ["How much did you save from March to July? You could add up each time. Or you also write down the sums of whole blocks: two months, four months, eight.", "Then you only need a few blocks for each question. And if one month changes, only a few sums change."]
+  t: "Write down for eight days how many steps you took, and the sums of pairs, fours and all. Now ask for day 2 to 7. How many numbers do you need?"
+22_design_a_data_structure:
+  a: ["You want a toy box in which you find everything at once and in which what you have not used for the longest time goes out first. One box cannot do that. Two together can.", "One is a list that says where each thing is. The other keeps the order. You only have to change both every time."]
+  t: "Keep only five books on your desk. If you want a sixth, the one you have not touched for longest goes. How do you remember which one that is?"
+23_object_oriented_design:
+  a: ["If you build a car park from bricks, you think first: what is there? Cars, spaces, a barrier. What can each do? And what will somebody want tomorrow? Perhaps motorbikes.", "If you build it so that the new thing simply plugs in, you do not have to pull everything down."]
+  t: "Draw the parts of a lemonade stand and what each can do. Now somebody wants ice cream too. What do you have to change?"
+24_concurrency:
+  a: ["Two people write on the same shopping list at the same time. Both read “eggs: 5” and both write 6. Now one is missing.", "So there is a pen, and only the one who has it may write. And if you need two pens, everyone always takes the blue one first. Otherwise they wait for each other for ever."]
+  t: "Let two people count sweets into one jar, each saying the new number out loud at the same moment. When does it go wrong?"
+25_system_design_framework:
+  a: ["If someone says build a playground, you do not start with a shovel. You ask: for how many children? How old? Then you draw something simple, and only then you think about where there will be a queue.", "It is the same with big programs. The conversation is the task."]
+  t: "Plan a birthday for five guests. And now for five hundred. What breaks first?"
+26_back_of_the_envelope:
+  a: ["How many slices of bread does your school eat in a year? You do not know. But you know how many children there are and how many days, and with that you get close.", "Roughly right in a minute is often better than exactly right tomorrow."]
+  t: "Estimate how many steps you take in a year. Which two numbers did you need? Then count for one day and compare."
+27_caching_and_load_balancing:
+  a: ["If everyone asks you what time lunch is, you write it on a sign on the door. If you then forget to change the sign, it says the wrong thing. That is the whole problem.", "And if there are three tills, somebody has to say who goes where, so that not everyone stands at the first."]
+  t: "Put up a sign with an answer that people often ask you for. When does it become wrong, and how do you notice?"
+28_data_storage_and_sharding:
+  a: ["If you have an important photo only once, it can be gone. So you make copies. And if the album gets too full, you share it over two: A to M and N to Z.", "But then almost everybody is called something with S, and one album is much too thick. How you share it out is the art."]
+  t: "Sort the names in your class into three groups by first letter so that all are about the same size. How did you find the borders?"
+29_async_queues_and_rate_limits:
+  a: ["At the baker's you take a number. Now the queue may become long, but nobody pushes, and the baker works on calmly.", "But you must think: what if a number is called twice? And if far too many come, it is kinder to say come back tomorrow at once."]
+  t: "Give a friend small tasks on notes, faster than they can do them. What helps more: a pile, or a rule for how many you may give?"
+30_reliability_and_consistency:
+  a: ["You call someone and nobody answers. How long do you wait? How often do you try again? If everybody calls again at the same second, the line is busy for good.", "And if five friends have to agree, three are enough. Then it still works when two are asleep."]
+  t: "Agree on something with four others only by notes, and one of them never answers. How many yeses do you need to be sure?"
+31_classic_designs:
+  a: ["Many big apps are built from the same few ideas. One shortens long addresses, one shows what friends have posted, one finds a taxi nearby.", "Each has one spot that is really difficult. Whoever knows that spot has understood the app."]
+  t: "Take your favourite app. What is the one thing in it that must be hardest when everyone uses it at once? Draw it."
+32_ml_system_design:
+  a: ["You want a machine that says which film someone will like. First you must know how you notice that they liked it. Did they watch to the end?", "Then comes the odd part: people only see what the machine shows. So it soon learns only from itself."]
+  t: "Recommend a book to someone. How would you find out, without asking, whether they liked it? Can that sign be wrong?"
+33_llm_system_design:
+  a: ["If you ask a chat program something, it first reads your question in one go. Then it writes, one word at a time. The reading needs strength, the writing needs quick fetching.", "Hundreds want something at once. Clever kitchens cook for many tables at the same time, without anyone waiting too long."]
+  t: "Read a long question aloud, then answer it with one word per breath. Which took longer? What would you do to make each part faster?"
+34_classic_ml_from_scratch:
+  a: ["You can make a bicycle wheel with a machine. But whoever has built one by hand knows why it goes round, and can repair it.", "That is why people in such interviews write simple learning programs themselves, and test them on something where they already know the answer."]
+  t: "Mark ten dots on paper and draw the line that fits best, by eye. How could you measure whether someone else's line is better?"
+35_neural_nets_from_scratch:
+  a: ["A net is made of many small steps. Forwards it works out an answer. If that is wrong, you go backwards and tell each step how much of the mistake is its own.", "You can check whether you did it right: turn one small screw a tiny bit and look whether the mistake changes just as you worked out."]
+  t: "Bake something in three steps and it is too sweet. Go backwards: which step had how much to do with it?"
+36_transformers_from_scratch:
+  a: ["If you want to understand a word in a sentence, you look at the others, at some a lot and at others hardly at all. You can write that in a few lines of program.", "And because the old words do not change, you keep notes about them. Then each new word is only a little work."]
+  t: "Take a sentence with “she” or “it”. Share out ten coins over the other words according to how much they help you to understand it."
+37_vision_coding:
+  a: ["Two people draw a frame round the same cat. How well do they agree? You measure the part both have in common and divide it by everything the two cover together.", "With this one small sum you can decide which frames mean the same cat, and throw away the extra ones."]
+  t: "Lay two sheets of paper partly on top of each other. Estimate the common part and the whole area. What do you get when you divide?"
+38_numerical_and_performance:
+  a: ["Computers cannot write down every number. If one gets too large, they simply write infinity. So you do the sum in another order, and it comes out right.", "And if something is slow, you first ask why: is there too much to calculate, or does it take too long to fetch everything?"]
+  t: "Work out 1000 times 1000 divided by 1000 in your head, in two different orders. Which one was easier? Why is that so?"
+39_interviews_in_the_ai_era:
+  a: ["Today a computer can help you with a puzzle. Some examiners allow it and watch how you use it. Others say: come here, and do it without.", "Both want to know the same thing: do you understand what is there? Can you see when the helper is wrong?"]
+  t: "Let someone tell you five facts, one of them invented. How do you find out which one, without asking them?"
+40_ai_era_drills:
+  a: ["If someone helps you with a kennel, you do not simply hammer on. You say what it should become, look at every piece, and pull on it to see whether it holds.", "You can practise that with programs as well: small steps, checking after each, and when it goes wrong, look for the spot by halving."]
+  t: "Hide one mistake in a recipe with ten steps and give it to someone. How did they find it: from the start, or from the middle?"
+41_big_tech_question_bank:
+  a: ["The questions look different: once about trains, once about cakes, once about friends. If you look closely, the same trick is hidden in many of them.", "So you need not learn a thousand answers. It is better to learn the few dozen tricks and to recognise them in a new dress."]
+  t: "Think up two stories for the same sum, one with animals and one with money. Does someone else notice that they are the same?"
+42_apple_and_nvidia:
+  a: ["Some companies build the computers themselves. They ask not only: is the program right? They also ask: does it fit in here? Does the battery get hot?", "Whoever wants to work there has to think about how much room there is, how fast one can fetch, and how much electricity it takes."]
+  t: "Pack a lunch box as if it were a chip: little room, quickly at hand, and nothing may leak. What did you leave out?"
+43_openai_and_anthropic:
+  a: ["Some companies build the big models themselves. They are said to like tasks that grow: first something small that works, then one more part, then another.", "They also ask why you want to do this at all, and what could go wrong with it. There is no learned answer to that. You have to have thought about it."]
+  t: "Build a small game with a rule. Then let someone add a new rule three times. Did you have to start again from the beginning?"
+44_behavioral_and_deep_dives:
+  a: ["“I am a helpful person” says nothing. “When the tent blew away, I held the poles, and Mia fetched the rope” says a lot.", "So you tell what happened, what you did yourself, what came of it, and what you would do differently today."]
+  t: "Tell a true story from this week in four sentences, one for each: what happened, what you did, what came of it, what you learned."
+45_model_optimization_concepts:
+  a: ["Your suitcase will not close. Is it too full, too heavy, or is the zip stuck? For each there is a different remedy. Whoever simply throws things out may throw out the wrong ones.", "With computer models it is the same. First find out what is short, then choose the trick."]
+  t: "Find something at home that takes too long. Is it the doing, the fetching or the waiting? What would really help?"
+46_model_optimization_coding:
+  a: ["You may only use whole numbers but want to write down 0.37. So you agree: one step is a tenth. Then you write a 4, and everyone knows what is meant.", "Most of these tasks are only a few lines. You just have to watch out for the edges, and measure honestly how large the mistake is."]
+  t: "Measure five things with a ruler, but only in whole steps of three centimetres. How far off are you at most? Why exactly that much?"
+47_model_optimization_design:
+  a: ["Someone says: make it faster. You ask: how fast? For whom? And what may get worse? Then you try the cheapest thing first and see whether it is enough.", "And before everyone gets it, a few try it. If it goes wrong, you can go back."]
+  t: "Make your way in the morning five minutes shorter. Write down the goal, measure, change one thing only, and measure again."
+numpy:
+  a: ["If you want to colour a hundred squares blue, you can say it a hundred times: now this one. Or you say once: all of them. NumPy understands “all of them”.", "It keeps numbers in neat rows, so the computer can grab many at once."]
+  t: "Give someone twenty small orders, one by one, and then a single one that means the same. How much time did it save?"
+opencv:
+  a: ["A computer sees a picture as a table of numbers, one for each dot and colour. OpenCV is a box full of tools for it: cut, turn, blur, find edges.", "Beware: it writes the colours in a different order from most others, blue first. If a face looks blue, that is why."]
+  t: "Draw a face on squared paper with only black and white squares. Where are the edges? Mark every place where the colour changes."
+matplotlib:
+  a: ["A long list of numbers tells you little. Draw it as a line, and you see at once where it goes up and where something odd happened.", "Matplotlib draws such pictures from numbers. You say what goes across, what goes up, and what is written on it."]
+  t: "Write down the temperature every hour for one day and draw it. What do you see in the line that you did not see in the list?"
+tqdm:
+  a: ["Waiting is only bad if you do not know how long. A small bar that fills up, and a time next to it, make it much better.", "tqdm puts such a bar into your program with one word. It measures how quickly it went so far and works out the rest."]
+  t: "Count while you tidy up: after ten things, how long will the rest take? Were you right in the end?"
+torchvision:
+  a: ["You do not need to teach a computer seeing from the beginning. There are models that have already looked at a million pictures. You take one and show it only what is new.", "TorchVision has such models ready, and the tools to bring pictures into the right size for them."]
+  t: "Explain to someone who knows horses what a zebra is. How few words are enough? And to someone who has never seen an animal?"
+torchao:
+  a: ["If you write smaller, more fits on the page. Models can be written smaller as well: with fewer digits for each number. TorchAO does this with one line.", "Then they need less room and often run faster. You just have to check whether they can still do the same."]
+  t: "Write a sentence as small as you can still read it. And now even smaller. Where is the border, and how did you notice it?"
+torchmetrics:
+  a: ["If three people count points, and each counts only their own part, you may not simply take the average of the averages. You have to put the counts together first.", "TorchMetrics looks after this. It collects during the game and works out the result only at the end."]
+  t: "One team hits 1 of 2, another 5 of 10. What is the average of the two results, and what is it when you count all throws together?"
+wandb:
+  a: ["If you try out cake recipes, after a week you no longer know which one had the lemon in it. So you write down each time what you did and how it tasted.", "Weights & Biases is such a notebook for experiments with models. It writes by itself, and others can read along."]
+  t: "Fold three different paper planes, let each fly three times and write everything down. Could someone build the best one from your notes?"
+mlflow:
+  a: ["If you improve something many times, you need two things: a diary of what you tried, and a shelf with labels that says which version is the good one.", "MLflow is both. It runs on your own computer if you like, and everyone knows which model is being used right now."]
+  t: "Give your last five drawings labels with date, number and one word: try, good or best. Which rule decides which one is the best?"
+ultralytics:
+  a: ["You show a program a photo, and it draws frames: here is a dog, there is a bicycle. With Ultralytics this takes only a few lines, because the model is already there.", "You can also teach it something of your own. For that you need photos in which you have drawn the frames yourself."]
+  t: "Draw frames round all the cups in ten photos. In which one was it hard to decide? What would you tell a helper about it?"
+tensorrt:
+  a: ["A travel plan with ten stops gets quicker if you combine errands: post and bakery in one go. TensorRT does this with models, once and beforehand, for exactly one kind of graphics chip.", "Afterwards the plan is very fast. But it fits only this chip, and if something changes, you have to plan again."]
+  t: "Write down six errands in your house and find the shortest round. Does your plan still work if you start in another room?"

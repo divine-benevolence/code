@@ -23,7 +23,7 @@ if nav[-1]['url'] != '/sources':
     err(f"the last navigation entry must be /sources (Sources & Further Reading), found {nav[-1]['url']!r}")
 for i in pages:
     f = ROOT / ('README.md' if i['url'] == '/' else i['url'].lstrip('/') + '.md')
-    if not f.exists(): err(f"navigation entry {i['title']!r} has no file {f.relative_to(ROOT)}")
+    if not f.exists() and not f.with_suffix('.html').exists(): err(f"navigation entry {i['title']!r} has no file {f.relative_to(ROOT)}")
 
 # 2. ids used in pages exist in the JavaScript
 core = (ROOT / 'assets/js/iv-core.js').read_text()

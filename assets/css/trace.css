@@ -636,3 +636,8 @@ details.cobox table.ladder { margin: .2em 0 .4em; }
 .template > p { margin-left: 1.1em; }
 .pb-table td.num, .pb-table td.co { font: 12px var(--font-mono); color: var(--ink3); }
 .pb-table { width: 100%; }
+
+/* long names in running text and tables break on a phone instead of widening the page */
+.prose :not(pre) > code { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .prose td, .prose th { padding-left: 8px; padding-right: 8px; } }
+mjx-assistive-mml { max-width: 1px; }

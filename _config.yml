@@ -48,6 +48,7 @@ exclude:
 # Sources page — tools/check_site.py enforces it.
 navigation:
   - { title: "Home", url: "/", n: "~" }
+  - { title: "The Big Picture", url: "/big_picture", n: "✦" }
   - { title: "0 · Orientation", url: "", k: 0 }
   - { title: "The Interview Map", url: "/00_the_interview_map", n: "00", ch: true }
   - { title: "The Problem-Solving Loop", url: "/01_the_problem_solving_loop", n: "01", ch: true }
