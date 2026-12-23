@@ -56,8 +56,12 @@ description: "The definitive guide to big-tech coding, system-design and ML inte
 
 <section class="hs"><div class="hs-head"><h2 id="about">About this guide</h2><p>how it is built</p></div>
 
+<div markdown="1">
+
 Every pattern chapter follows the same shape: the cues that point to the pattern, a template, a trace you can step through with your own input, worked problems with runnable code, the pitfalls interviewers probe, and a ladder of problems from easy to hard. Code blocks with printed output were executed when the site was built (`tools/run_snippets.py`), and the labs run the same arithmetic as the chapters (`tools/test_labs.js`).
 
 Where a topic already has a deep chapter in a companion guide (Programming, Software Engineering, Design Patterns, Language Modelling, Training, Quantization, Model Optimization, NVIDIA and others), the chapter links to it in its "Already elaborated in the companion guides" panel rather than repeating it. Company information comes from public sources and candidate reports, dated and cited; it is indicative, not a leak. Every source is listed on the [Sources & Further Reading](sources.md) page.
+
+</div>
 
 </section>
