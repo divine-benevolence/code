@@ -12,11 +12,13 @@ related:
 
 <figure class="plate" data-plate="trtbuild"><div class="fig"></div><figcaption><b>From PyTorch to an engine.</b> Export to ONNX, let the builder fuse layers and pick kernels for one GPU and precision, and ship the resulting engine, which is tied to the GPU model and TensorRT version that built it.</figcaption></figure>
 
+> **Versions.** The code on this page is for **TensorRT 10**, which is also what Jetson uses. TensorRT 11 removed the `FP16` and `INT8` builder flags and the calibrators: there, precision comes from the graph, through a model converted to FP16 or with Q/DQ nodes. See [Export: TensorRT](https://divine-benevolence.github.io/export/13_tensorrt).
+
 ## Installation
 
 ```bash
 # Via pip (NVIDIA provides wheels)
-pip install tensorrt
+pip install "tensorrt<11"
 pip install torch-tensorrt  # PyTorch integration
 
 # Or via NVIDIA container:
