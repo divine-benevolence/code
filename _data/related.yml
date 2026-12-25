@@ -88,7 +88,7 @@ q-kernels:     { name: "Quantization · Quantized Kernels",       url: "https://
 q-debug:       { name: "Quantization · Debugging Playbook",      url: "https://divine-benevolence.github.io/quantization/47_debugging_playbook.html", site: true, about: "When a quantized model misbehaves" }
 q-decide:      { name: "Quantization · Decision Guide",          url: "https://divine-benevolence.github.io/quantization/49_decision_guide.html", site: true, about: "Picking a scheme for a deployment" }
 q-serve:       { name: "Quantization · LLM Serving Stacks",      url: "https://divine-benevolence.github.io/quantization/40_llm_serving_stacks.html", site: true, about: "vLLM, TensorRT-LLM and friends with quantization" }
-mo:            { name: "Model Optimization Atlas",               url: "https://divine-benevolence.github.io/model-optimization/", site: true, about: "99 techniques for smaller, faster, cheaper networks" }
+mo:            { name: "Model Optimization Atlas",               url: "https://divine-benevolence.github.io/model-optimization/", site: true, about: "120 techniques for smaller, faster, cheaper networks" }
 mo-land:       { name: "Model Opt · The Landscape",              url: "https://divine-benevolence.github.io/model-optimization/01_landscape.html", site: true, about: "The whole optimization map on one page" }
 mo-sparse:     { name: "Model Opt · Sparsity Patterns",          url: "https://divine-benevolence.github.io/model-optimization/13_sparsity.html", site: true, about: "Unstructured, N:M and block sparsity" }
 mo-prune:      { name: "Model Opt · Pruning",                    url: "https://divine-benevolence.github.io/model-optimization/14_pruning.html", site: true, about: "Magnitude, movement, SparseGPT and Wanda" }

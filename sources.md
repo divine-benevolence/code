@@ -327,7 +327,7 @@ Chapters link to these guides, by the same author, wherever a topic is already c
 | [Language Modelling](https://divine-benevolence.github.io/language-modelling/) | From tokens to the frontier |
 | [Training 101](https://divine-benevolence.github.io/training/) | How networks are trained, one GPU to thousands |
 | [Quantization — The Deep Guide](https://divine-benevolence.github.io/quantization/) | Integers and small floats for neural networks |
-| [Model Optimization Atlas](https://divine-benevolence.github.io/model-optimization/) | 99 techniques for smaller, faster, cheaper networks |
+| [Model Optimization Atlas](https://divine-benevolence.github.io/model-optimization/) | 120 techniques for smaller, faster, cheaper networks |
 | [NVIDIA](https://divine-benevolence.github.io/nvidia/) | GPUs, CUDA, the software stack and the business |
 | [Vectorization](https://divine-benevolence.github.io/vectorization/) | Thinking in lanes, from NumPy to tensor cores |
 | [Chips 101](https://divine-benevolence.github.io/chips/) | Transistors to accelerators |
