@@ -195,7 +195,7 @@ for i in tqdm(range(1000),
 
 # Custom units
 for mb in tqdm(range(2048), unit='MB', unit_scale=True):
-    pass  # 2.00kMB [00:05, 410MB/s]
+    pass  # 2.05kMB [00:05, 410MB/s]
 
 # Dynamic miniters (reduce update frequency for fast loops)
 for i in tqdm(range(1_000_000), miniters=1000):

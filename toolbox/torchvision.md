@@ -36,6 +36,7 @@ from torchvision.transforms import v2
 
 # --- Classification transforms ---
 train_transform = v2.Compose([
+    v2.ToImage(),                            # PIL image or ndarray → uint8 tensor
     v2.RandomResizedCrop(224, scale=(0.08, 1.0)),
     v2.RandomHorizontalFlip(p=0.5),
     v2.ColorJitter(brightness=0.4, contrast=0.4, saturation=0.4, hue=0.1),
@@ -46,6 +47,7 @@ train_transform = v2.Compose([
 ])
 
 val_transform = v2.Compose([
+    v2.ToImage(),
     v2.Resize(256),
     v2.CenterCrop(224),
     v2.ToDtype(torch.float32, scale=True),
@@ -81,7 +83,7 @@ transformed = detection_transform({"image": img, "boxes": boxes, "labels": label
 
 > 🔥 **Pro Tip**: Always use transforms v2. It handles images, bounding boxes, masks, and keypoints jointly — no more manual coordinate transforms!
 
-> ⚠️ **Pitfall**: `v2.ToDtype(torch.float32, scale=True)` replaces the old `ToTensor()`. The old `transforms.ToTensor()` is deprecated and should not be used in new code.
+> ⚠️ **Pitfall**: two transforms replace the old `ToTensor()`: `v2.ToImage()` followed by `v2.ToDtype(torch.float32, scale=True)`. `ToDtype` alone leaves a PIL image untouched, and `Normalize` then stops with "does not support PIL images". The old `transforms.ToTensor()` is deprecated.
 
 ## Pretrained Models
 
@@ -136,7 +138,7 @@ model.fc = torch.nn.Sequential(
 optimizer = torch.optim.Adam(model.fc.parameters(), lr=1e-3)
 ```
 
-> 🔥 **Pro Tip**: Use `weights.transforms()` to get the exact preprocessing the model was trained with. No more guessing normalization values!
+> 🔥 **Pro Tip**: Use `weights.transforms()` to get the exact inference preprocessing the weights were evaluated with. It is not always the classic 256/224: `ResNet50_Weights.IMAGENET1K_V2` resizes to 232.
 
 ## Detection Models
 
@@ -227,13 +229,15 @@ train_loader = torch.utils.data.DataLoader(
 )
 
 # COCO-style detection dataset
-from torchvision.datasets import CocoDetection
+from torchvision.datasets import CocoDetection, wrap_dataset_for_transforms_v2
 
 coco_dataset = CocoDetection(
     root='data/coco/images/train2017',
     annFile='data/coco/annotations/instances_train2017.json',
     transforms=detection_transform,
 )
+# Turns the COCO annotations into tv_tensors, so the boxes move with the image
+coco_dataset = wrap_dataset_for_transforms_v2(coco_dataset)
 ```
 
 > 🔥 **Pro Tip**: Set `num_workers = min(8, os.cpu_count())`, `pin_memory=True`, and `persistent_workers=True`. This alone can 2-3x your training throughput.
@@ -264,8 +268,8 @@ drawn = draw_segmentation_masks(img, masks, alpha=0.5,
                                 colors=['red', 'green', 'blue'])
 
 # Make grid from batch
-batch = torch.randint(0, 255, (16, 3, 64, 64), dtype=torch.uint8)
-grid = make_grid(batch, nrow=8, padding=2, normalize=True)  # [3, H, W]
+batch = torch.randn(16, 3, 64, 64)                          # normalized floats
+grid = make_grid(batch, nrow=8, padding=2, normalize=True)  # [3, H, W] in [0, 1]
 plt.imshow(grid.permute(1, 2, 0))
 plt.savefig('batch_grid.png')
 plt.close()
@@ -288,6 +292,7 @@ device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 weights = ResNet50_Weights.DEFAULT
 
 train_transform = v2.Compose([
+    v2.ToImage(),
     v2.RandomResizedCrop(224),
     v2.RandomHorizontalFlip(),
     v2.TrivialAugmentWide(),       # strong augmentation, zero hyperparams
@@ -329,6 +334,7 @@ def predict_with_tta(model, img, n_augments=5):
     """Average predictions across augmented versions"""
     model.eval()
     tta_transform = v2.Compose([
+        v2.ToImage(),
         v2.RandomResizedCrop(224, scale=(0.8, 1.0)),
         v2.RandomHorizontalFlip(),
         v2.ToDtype(torch.float32, scale=True),
@@ -349,9 +355,9 @@ def predict_with_tta(model, img, n_augments=5):
 
 | ❌ Avoid | ✅ Prefer | Why |
 |----------|-----------|-----|
-| `transforms.ToTensor()` | `v2.ToDtype(torch.float32, scale=True)` | Old API deprecated |
+| `transforms.ToTensor()` | `v2.ToImage()` + `v2.ToDtype(torch.float32, scale=True)` | Old API deprecated |
 | `models.resnet50(pretrained=True)` | `resnet50(weights=ResNet50_Weights.DEFAULT)` | New weights API |
-| Guessing normalize values | `weights.transforms()` | Exact training preprocess |
+| Guessing normalize values | `weights.transforms()` | Exact inference preprocess |
 | Manual box transforms in augmentation | `v2` with `tv_tensors` | Joint transforms |
 | `num_workers=0` | `num_workers=8, pin_memory=True` | 2-3x faster loading |
 | `ImageFolder` with no augmentation | `TrivialAugmentWide()` | Free accuracy boost |

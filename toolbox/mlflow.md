@@ -16,7 +16,7 @@ related:
 ```bash
 pip install mlflow
 # Start local tracking server:
-mlflow server --host 0.0.0.0 --port 5000
+mlflow server --host 127.0.0.1 --port 5000   # 0.0.0.0 would expose it to the network
 ```
 
 ## Import Convention
@@ -60,7 +60,7 @@ with mlflow.start_run(run_name='resnet50-baseline'):
         }, step=epoch)
 
     # Log model
-    mlflow.pytorch.log_model(model, 'model')
+    mlflow.pytorch.log_model(model, name='model')
 
     # Log artifacts (plots, configs, etc.)
     mlflow.log_artifact('training_curve.png')
@@ -95,34 +95,25 @@ from mlflow.tracking import MlflowClient
 
 # Register model
 with mlflow.start_run() as run:
-    mlflow.pytorch.log_model(model, 'model', registered_model_name='image-classifier')
+    mlflow.pytorch.log_model(model, name='model', registered_model_name='image-classifier')
 
-# Transition model stages
+# Name versions with aliases. The old stages (Staging, Production) are
+# deprecated since MLflow 2.9 and will be removed.
 client = MlflowClient()
 
-# Promote to staging
-client.transition_model_version_stage(
-    name='image-classifier',
-    version=1,
-    stage='Staging',
-)
+# Version 2 is under test, version 1 serves traffic
+client.set_registered_model_alias('image-classifier', 'challenger', 2)
+client.set_registered_model_alias('image-classifier', 'champion', 1)
 
-# Promote to production
-client.transition_model_version_stage(
-    name='image-classifier',
-    version=1,
-    stage='Production',
-)
-
-# Load production model
-model = mlflow.pytorch.load_model('models:/image-classifier/Production')
+# Load the version that serves traffic
+model = mlflow.pytorch.load_model('models:/image-classifier@champion')
 ```
 
 ## Model Serving
 
 ```bash
 # Serve model as REST API (one command!)
-mlflow models serve -m "models:/image-classifier/Production" --port 5001
+mlflow models serve -m "models:/image-classifier@champion" --port 5001
 
 # Or serve a specific run's model:
 mlflow models serve -m "runs:/<run_id>/model" --port 5001
@@ -160,7 +151,7 @@ class VisionModelWrapper(mlflow.pyfunc.PythonModel):
     def predict(self, context, model_input):
         import torch
         import numpy as np
-        tensor = torch.tensor(model_input.values, dtype=torch.float32).to(self.device)
+        tensor = torch.tensor(np.asarray(model_input), dtype=torch.float32).to(self.device)
         with torch.no_grad():
             logits = self.model(tensor)
             probs = torch.softmax(logits, dim=1)
@@ -170,7 +161,7 @@ class VisionModelWrapper(mlflow.pyfunc.PythonModel):
 with mlflow.start_run():
     torch.save(model.state_dict(), 'model.pt')
     mlflow.pyfunc.log_model(
-        artifact_path='model',
+        name='model',
         python_model=VisionModelWrapper(),
         artifacts={'model_path': 'model.pt'},
         conda_env={
@@ -272,7 +263,7 @@ def compare_models(run_id_1, run_id_2):
 
 # --- MLflow + Docker deployment ---
 # Build Docker image from model
-# mlflow models build-docker -m "models:/image-classifier/Production" -n "classifier-service"
+# mlflow models build-docker -m "models:/image-classifier@champion" -n "classifier-service"
 # docker run -p 5001:8080 classifier-service
 ```
 
@@ -283,7 +274,7 @@ def compare_models(run_id_1, run_id_2):
 | File-based tracking in production | Remote tracking server | Team collaboration |
 | `autolog()` for complex pipelines | Manual `log_params/metrics` | Fine control |
 | Saving models manually | `mlflow.pytorch.log_model()` | Auto dependencies |
-| No model registry | Stage transitions (Staging→Prod) | Safe deployment |
+| No model registry | Aliases (`@challenger` → `@champion`) | Safe deployment |
 | Flat experiment structure | Nested runs for sweeps | Cleaner UI |
 | Forgetting to end runs | Context manager `with start_run()` | No orphaned runs |
 

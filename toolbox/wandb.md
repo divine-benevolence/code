@@ -74,9 +74,9 @@ import torch
 import numpy as np
 
 def log_predictions(model, dataloader, class_names, num_images=16):
-    """Log sample predictions as a wandb Table"""
+    """Log sample predictions as captioned images"""
     model.eval()
-    images, preds, targets = [], [], []
+    images = []
 
     with torch.no_grad():
         for batch_imgs, batch_targets in dataloader:
@@ -88,8 +88,6 @@ def log_predictions(model, dataloader, class_names, num_images=16):
                     img.permute(1, 2, 0).numpy(),
                     caption=f'Pred: {class_names[pred]} | True: {class_names[target]}'
                 ))
-                preds.append(class_names[pred])
-                targets.append(class_names[target])
 
                 if len(images) >= num_images:
                     break
@@ -111,6 +109,7 @@ def log_detections(images, boxes, scores, labels, class_names):
                         "minX": b[0].item(), "minY": b[1].item(),
                         "maxX": b[2].item(), "maxY": b[3].item(),
                     },
+                    "domain": "pixel",   # without it, coordinates are read as fractions 0-1
                     "class_id": l.item(),
                     "box_caption": f"{class_names[l]}: {s:.2f}",
                     "scores": {"confidence": s.item()},
@@ -164,7 +163,7 @@ def train_sweep():
 wandb.agent(sweep_id, function=train_sweep, count=50)
 ```
 
-> 🔥 **Pro Tip**: Use `method: 'bayes'` for sweeps. It converges to optimal hyperparameters 3-5x faster than random search.
+> 🔥 **Pro Tip**: Use `method: 'bayes'` for sweeps. It learns from the runs already finished, so it often needs fewer of them than random search; the gain shrinks when many runs go in parallel.
 
 ## Artifacts (Model & Data Versioning)
 
@@ -277,7 +276,7 @@ wandb.log({'lr_finder': wandb.Table(
 | No config in `wandb.init()` | Always pass full `config` dict | Reproducibility |
 | `print()` metrics | `wandb.log()` everything | Searchable, comparable |
 | Manual model checkpointing only | `wandb.Artifact` for models | Versioned, linked to runs |
-| Random sweep for >5 params | Bayesian sweep | Much more efficient |
+| Grid sweep for >3 params | Random or Bayesian sweep | Grids grow exponentially |
 | Forget `wandb.finish()` | Always finish or use context manager | Proper cleanup |
 | Log every step for slow metrics | Log expensive metrics every N steps | Performance |
 

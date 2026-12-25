@@ -62,7 +62,7 @@ accuracy.reset()
 from torchmetrics import MetricCollection
 
 metrics = MetricCollection({
-    'accuracy': MulticlassAccuracy(num_classes=10, average='macro'),
+    'accuracy': MulticlassAccuracy(num_classes=10, average='micro'),   # share of correct samples
     'precision': MulticlassPrecision(num_classes=10, average='macro'),
     'recall': MulticlassRecall(num_classes=10, average='macro'),
     'f1': MulticlassF1Score(num_classes=10, average='macro'),
@@ -88,6 +88,8 @@ for name, value in results.items():
 
 metrics.reset()
 ```
+
+> ⚠️ **Pitfall**: `MulticlassAccuracy` defaults to `average='macro'`, which is the mean per-class recall: the same number as macro recall. For the accuracy most papers report, ask for `average='micro'`.
 
 > ⚠️ **Pitfall**: Always call `metrics.to(device)` before using in a GPU training loop. Otherwise you'll get device mismatch errors on the first `.update()` call.
 
@@ -145,13 +147,13 @@ from torchmetrics.detection import MeanAveragePrecision
 
 map_metric = MeanAveragePrecision(
     iou_type='bbox',          # 'bbox' or 'segm'
-    iou_thresholds=[0.5, 0.75],  # COCO uses 0.5:0.95 by default
+    # iou_thresholds defaults to COCO's 0.50, 0.55, ..., 0.95
 )
 
 # Predictions format: list of dicts per image
 preds = [
     {
-        'boxes': torch.tensor([[10, 20, 100, 200], [150, 50, 300, 400]]),  # [N, 4] xyxy
+        'boxes': torch.tensor([[10., 20., 100., 200.], [150., 50., 300., 400.]]),  # [N, 4] xyxy
         'scores': torch.tensor([0.95, 0.87]),                               # [N,]
         'labels': torch.tensor([1, 3]),                                     # [N,]
     }
@@ -160,7 +162,7 @@ preds = [
 # Targets format: same structure without scores
 targets = [
     {
-        'boxes': torch.tensor([[12, 18, 98, 195], [155, 55, 305, 395]]),
+        'boxes': torch.tensor([[12., 18., 98., 195.], [155., 55., 305., 395.]]),
         'labels': torch.tensor([1, 3]),
     }
 ]
@@ -168,9 +170,9 @@ targets = [
 map_metric.update(preds, targets)
 results = map_metric.compute()
 
-print(f"mAP@0.5: {results['map_50']:.4f}")     # 0.9500
-print(f"mAP@0.75: {results['map_75']:.4f}")    # 0.8700
-print(f"mAP@[.5:.95]: {results['map']:.4f}")   # 0.7800
+print(f"mAP@0.5: {results['map_50']:.4f}")     # 1.0000
+print(f"mAP@0.75: {results['map_75']:.4f}")    # 1.0000
+print(f"mAP@[.5:.95]: {results['map']:.4f}")   # 0.9000: both IoUs are 0.91-0.92, below 0.95
 ```
 
 > ⚠️ **Pitfall**: Detection metrics expect boxes in `xyxy` format (x1, y1, x2, y2), NOT xywh. Convert with `boxes[:, 2:] += boxes[:, :2]` if needed.
@@ -258,8 +260,8 @@ print(f"Top-5 Accuracy: {top5.compute():.4f}")
 def evaluate_classification(model, dataloader, num_classes, device):
     """Full evaluation with all standard metrics"""
     metrics = MetricCollection({
-        'accuracy': MulticlassAccuracy(num_classes=num_classes, average='macro'),
-        'accuracy_top5': MulticlassAccuracy(num_classes=num_classes, average='macro', top_k=5),
+        'accuracy': MulticlassAccuracy(num_classes=num_classes, average='micro'),
+        'accuracy_top5': MulticlassAccuracy(num_classes=num_classes, average='micro', top_k=5),
         'precision': MulticlassPrecision(num_classes=num_classes, average='macro'),
         'recall': MulticlassRecall(num_classes=num_classes, average='macro'),
         'f1': MulticlassF1Score(num_classes=num_classes, average='macro'),

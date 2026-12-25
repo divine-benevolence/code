@@ -52,7 +52,7 @@ uniform = rng.uniform(0, 255, size=(64, 64, 3))    # uniform in [0, 255)
 indices = rng.choice(1000, size=100, replace=False) # random sampling without replacement
 ```
 
-> 🔥 **Pro Tip**: Always use `np.random.default_rng()` instead of `np.random.seed()`. The legacy global state API is not thread-safe and deprecated.
+> 🔥 **Pro Tip**: Always use `np.random.default_rng()` instead of `np.random.seed()`. The legacy global state is shared by your whole program and its libraries, and its algorithms are frozen.
 
 ## Indexing & Slicing
 
@@ -150,7 +150,7 @@ f_arr = np.zeros((1000, 1000), order='F')   # column-major
 print(c_arr.flags['C_CONTIGUOUS'])          # True
 print(f_arr.flags['F_CONTIGUOUS'])          # True
 
-# Why it matters: iterating along contiguous axis is 10-100x faster
+# Why it matters: walking along the contiguous axis reuses each cache line, several times faster
 # Row iteration on C-order: FAST ✓
 row_sums = c_arr.sum(axis=1)
 
@@ -301,13 +301,13 @@ mmap[0:1000] = np.random.randn(1000, 2048).astype(np.float32)
 mmap.flush()  # write to disk
 ```
 
-> 🔥 **Pro Tip**: Use `np.savez_compressed` for datasets. It's 2-5x smaller than uncompressed `.npy` and loads lazily.
+> 🔥 **Pro Tip**: Use `np.savez_compressed` for labels, masks and other repetitive data. Float features barely shrink (about 8% for random `float32`), so save those as plain `.npy`, which can also be memory-mapped with `mmap_mode='r'`.
 
 ## Prefer / Avoid
 
 | ❌ Avoid | ✅ Prefer | Why |
 |----------|-----------|-----|
-| `np.random.seed(42)` | `rng = np.random.default_rng(42)` | Thread-safe, reproducible |
+| `np.random.seed(42)` | `rng = np.random.default_rng(42)` | No shared global state, reproducible |
 | `np.dot(A, B)` | `A @ B` | Clearer, same performance |
 | `for i in range(len(arr))` | Vectorized ops | 100x+ faster |
 | `arr.resize(...)` | `arr.reshape(...)` | reshape doesn't mutate |

@@ -39,7 +39,7 @@ import torch_tensorrt
 from torchvision.models import resnet50, ResNet50_Weights
 
 # Load PyTorch model
-model = resnet50(weights=ResNet50_Weights.DEFAULT).eval().cuda()
+model = resnet50(weights=ResNet50_Weights.DEFAULT).eval().half().cuda()
 
 # Compile with Torch-TensorRT (easiest path)
 inputs = [torch_tensorrt.Input(
@@ -52,7 +52,6 @@ inputs = [torch_tensorrt.Input(
 trt_model = torch_tensorrt.compile(model,
     inputs=inputs,
     enabled_precisions={torch.float16},   # FP16 inference
-    workspace_size=1 << 30,                # 1GB workspace
 )
 
 # Inference (same as PyTorch!)
@@ -61,11 +60,11 @@ with torch.no_grad():
     output = trt_model(x)     # [8, 1000] — accelerated!
 
 # Save compiled model
-torch.jit.save(trt_model, 'resnet50_trt.ts')
-# Load: trt_model = torch.jit.load('resnet50_trt.ts')
+torch_tensorrt.save(trt_model, 'resnet50_trt.ep', arg_inputs=[x])
+# Load: trt_model = torch.export.load('resnet50_trt.ep').module()
 ```
 
-> 🔥 **Pro Tip**: `torch_tensorrt.compile()` is the easiest way to get TensorRT speed. It handles the entire ONNX→TRT pipeline internally.
+> 🔥 **Pro Tip**: `torch_tensorrt.compile()` is the easiest way to get TensorRT speed. It converts the PyTorch graph directly, without ONNX, and leaves operators TensorRT does not support in PyTorch.
 
 ## ONNX → TensorRT Engine (Production Path)
 
@@ -132,9 +131,9 @@ import numpy as np
 from cuda import cudart  # pip install cuda-python
 
 class TRTInference:
-    """Production TensorRT inference wrapper"""
+    """TensorRT inference wrapper for one input, one output and one batch size"""
 
-    def __init__(self, engine_path):
+    def __init__(self, engine_path, input_shape=(1, 3, 224, 224)):
         self.logger = trt.Logger(trt.Logger.WARNING)
         runtime = trt.Runtime(self.logger)
 
@@ -142,6 +141,11 @@ class TRTInference:
             self.engine = runtime.deserialize_cuda_engine(f.read())
 
         self.context = self.engine.create_execution_context()
+
+        # The engine was built with a dynamic batch, so its own shapes contain -1.
+        # Fix the input shape first; the context can then work out the output shape.
+        input_name = self.engine.get_tensor_name(0)
+        self.context.set_input_shape(input_name, input_shape)
 
         # Allocate buffers
         self.inputs = []
@@ -151,9 +155,9 @@ class TRTInference:
 
         for i in range(self.engine.num_io_tensors):
             name = self.engine.get_tensor_name(i)
-            shape = self.engine.get_tensor_shape(name)
+            shape = tuple(self.context.get_tensor_shape(name))
             dtype = trt.nptype(self.engine.get_tensor_dtype(name))
-            size = np.prod(shape) * np.dtype(dtype).itemsize
+            size = int(np.prod(shape)) * np.dtype(dtype).itemsize
 
             # Allocate device memory
             _, device_mem = cudart.cudaMalloc(size)
@@ -208,14 +212,17 @@ output = trt_infer.infer(input_data)    # [1, 1000]
 
 ## INT8 Calibration
 
+TensorRT 10 deprecates the calibrator interface below in favour of **explicit quantization**: insert Q/DQ nodes with NVIDIA's ModelOpt, export to ONNX, and build as usual. You will still meet calibrators in existing code.
+
 ```python
 import tensorrt as trt
 import numpy as np
+from cuda import cudart
 
 class CalibrationDataset:
     """Calibration dataset for INT8 quantization"""
 
-    def __init__(self, data_dir, batch_size=32, num_batches=100):
+    def __init__(self, data_dir, batch_size=32, num_batches=16):   # 512 images
         self.batch_size = batch_size
         self.num_batches = num_batches
         # Load representative data
@@ -223,14 +230,17 @@ class CalibrationDataset:
         self.current_batch = 0
 
     def _load_calibration_data(self, data_dir):
-        # Load ~100 representative batches from your dataset
+        # Preprocess exactly as at inference: here BGR → RGB and ImageNet normalization
+        mean = np.array([0.485, 0.456, 0.406], dtype=np.float32)
+        std = np.array([0.229, 0.224, 0.225], dtype=np.float32)
         import cv2
         from pathlib import Path
         images = []
         for path in sorted(Path(data_dir).glob('*.jpg'))[:self.batch_size * self.num_batches]:
             img = cv2.imread(str(path))
             img = cv2.resize(img, (224, 224))
-            img = img.astype(np.float32) / 255.0
+            img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+            img = (img.astype(np.float32) / 255.0 - mean) / std
             img = img.transpose(2, 0, 1)  # HWC → CHW
             images.append(img)
         return np.array(images)
@@ -303,7 +313,7 @@ def build_int8_engine(onnx_path, engine_path, calibration_data_dir):
         f.write(engine)
 ```
 
-> 🔥 **Pro Tip**: INT8 gives ~2x speedup over FP16 on Turing+ GPUs. Use 100-500 representative calibration images for best accuracy.
+> 🔥 **Pro Tip**: INT8 can be up to ~2x faster than FP16 on Turing and later GPUs, for layers limited by arithmetic. Use 100-500 representative calibration images for best accuracy.
 
 ## PyTorch Export to ONNX
 
@@ -316,19 +326,16 @@ def export_to_onnx(model, onnx_path, input_shape=(1, 3, 224, 224), dynamic_batch
     model.eval().cuda()
     dummy_input = torch.randn(*input_shape).cuda()
 
-    dynamic_axes = None
-    if dynamic_batch:
-        dynamic_axes = {'input': {0: 'batch'}, 'output': {0: 'batch'}}
+    dynamic_shapes = ({0: 'batch'},) if dynamic_batch else None
 
     torch.onnx.export(
         model,
-        dummy_input,
+        (dummy_input,),
         onnx_path,
         input_names=['input'],
         output_names=['output'],
-        dynamic_axes=dynamic_axes,
-        opset_version=17,
-        do_constant_folding=True,
+        dynamic_shapes=dynamic_shapes,
+        opset_version=18,        # the lowest the current exporter writes
     )
     print(f"Exported to {onnx_path}")
 
@@ -354,7 +361,7 @@ import numpy as np
 def benchmark_trt(engine_path, input_shape=(1, 3, 224, 224),
                   warmup=50, iterations=1000):
     """Benchmark TensorRT engine latency and throughput"""
-    trt_infer = TRTInference(engine_path)
+    trt_infer = TRTInference(engine_path, input_shape)
     input_data = np.random.randn(*input_shape).astype(np.float32)
 
     # Warmup
@@ -407,18 +414,17 @@ import threading
 
 def multi_stream_inference(engine_path, batches, num_streams=2):
     """Run multiple inference streams in parallel"""
-    inferencers = [TRTInference(engine_path) for _ in range(num_streams)]
-
-    def infer_stream(inferencer, data):
-        return inferencer.infer(data)
-
-    threads = []
+    inferencers = [TRTInference(engine_path, batches[0].shape) for _ in range(num_streams)]
     results = [None] * len(batches)
-    for i, batch in enumerate(batches):
-        stream_idx = i % num_streams
-        t = threading.Thread(target=lambda idx, b: results.__setitem__(idx, inferencers[stream_idx].infer(b)),
-                           args=(i, batch))
-        threads.append(t)
+
+    # One thread per stream: an inferencer has a single set of buffers, so two
+    # batches must never run on it at the same time
+    def worker(stream_idx):
+        for i in range(stream_idx, len(batches), num_streams):
+            results[i] = inferencers[stream_idx].infer(batches[i])
+
+    threads = [threading.Thread(target=worker, args=(s,)) for s in range(num_streams)]
+    for t in threads:
         t.start()
 
     for t in threads:
@@ -428,18 +434,18 @@ def multi_stream_inference(engine_path, batches, num_streams=2):
 # --- Profile layer-by-layer ---
 config.profiling_verbosity = trt.ProfilingVerbosity.DETAILED
 # Then use trtexec for profiling:
-# trtexec --onnx=model.onnx --fp16 --verbose --dumpProfile
+# trtexec --onnx=model.onnx --fp16 --dumpProfile --separateProfileRun
 ```
 
 ## Prefer / Avoid
 
 | ❌ Avoid | ✅ Prefer | Why |
 |----------|-----------|-----|
-| FP32 TensorRT | FP16 minimum | 2x faster, minimal accuracy loss |
+| FP32 TensorRT | FP16 minimum | Up to 2x faster, minimal accuracy loss |
 | Static batch only | Dynamic shapes with profile | Flexibility in production |
 | Skip ONNX simplify | Always `onnxsim.simplify()` | Better TRT optimization |
 | One engine for all GPUs | Build per target GPU | Not portable across architectures |
-| Ignoring warmup | 50+ warmup iterations | First runs include JIT overhead |
+| Ignoring warmup | 50+ warmup iterations | First runs include lazy initialization and clock ramp-up |
 | Manual TRT API for YOLO | `ultralytics export format=engine` | Much simpler, same speed |
 | CPU preprocessing | GPU preprocessing pipeline | End-to-end optimization |
 

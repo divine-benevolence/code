@@ -14,10 +14,10 @@ related:
 ## Installation
 
 ```bash
-pip install opencv-python          # main package
-pip install opencv-contrib-python  # with extra modules (SIFT, etc.)
-# For headless servers (no GUI):
-pip install opencv-python-headless
+# Install exactly ONE of these: they share the cv2 folder and break each other
+pip install opencv-python            # main package (SIFT included since 4.4)
+pip install opencv-contrib-python    # main plus the extra modules (ximgproc, tracking, ...)
+pip install opencv-python-headless   # main without the GUI, for servers
 ```
 
 ## Import Convention
@@ -71,6 +71,8 @@ hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
 lower_red = np.array([0, 120, 70])
 upper_red = np.array([10, 255, 255])
 mask = cv2.inRange(hsv, lower_red, upper_red)   # [H, W] binary mask
+# Red wraps around the hue circle: add the 170-179 end too
+mask |= cv2.inRange(hsv, np.array([170, 120, 70]), np.array([179, 255, 255]))
 
 # BGR → LAB (perceptually uniform)
 lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)

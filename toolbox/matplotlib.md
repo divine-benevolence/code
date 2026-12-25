@@ -368,7 +368,7 @@ def plot_roc(fpr, tpr, auc_score):
 |----------|-----------|-----|
 | `plt.plot(...)` stateful API | `fig, ax = plt.subplots()` | Explicit, no global state |
 | `plt.show()` in scripts | `plt.savefig()` + `plt.close()` | Memory leak prevention |
-| Default DPI (72) | `dpi=150` for screen, `dpi=300` for papers | Crisp output |
+| Default DPI (100) | `dpi=150` for screen, `dpi=300` for papers | Crisp output |
 | Forgetting `plt.close()` | Always close after save | Each figure ~20MB RAM |
 | `plt.imshow(cv2_img)` directly | Convert BGR→RGB first | Color channels swapped |
 | Manual subplot spacing | `plt.tight_layout()` | Auto-fixes overlaps |

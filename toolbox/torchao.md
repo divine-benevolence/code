@@ -8,7 +8,7 @@ related:
 
 # TorchAO — Quantization & Optimization for PyTorch
 
-> *"Make your model 2-4x faster without retraining."*
+> *"One call to quantize a transformer, one benchmark to see if it was worth it."*
 
 <figure class="plate" data-plate="aoflow"><div class="fig"></div><figcaption><b>The torchao workflow.</b> Quantize the module in place (for example INT4 weight-only), compile it so the quantized kernels are fused, then measure tokens per second and memory on the target GPU.</figcaption></figure>
 
@@ -22,136 +22,129 @@ pip install torchao
 
 ```python
 import torch
-import torchao
 from torchao.quantization import (
     quantize_,
-    int8_weight_only,
-    int8_dynamic_activation_int8_weight,
-    int4_weight_only,
-    autoquant,
+    Int8WeightOnlyConfig,
+    Int8DynamicActivationInt8WeightConfig,
+    Int4WeightOnlyConfig,
+    FqnToConfig,
 )
 ```
+
+The API is one function, `quantize_`, and one config class per scheme. Older tutorials call functions such as `int8_weight_only()` and `autoquant()`; current releases (checked with 0.18) no longer have them.
 
 ## Quick Start — One-Line Quantization
 
 ```python
 import torch
-from torchvision.models import resnet50, ResNet50_Weights
-from torchao.quantization import quantize_, int8_weight_only
+from torchvision.models import vit_b_16, ViT_B_16_Weights
+from torchao.quantization import quantize_, Int8WeightOnlyConfig
 
 # Load model
-model = resnet50(weights=ResNet50_Weights.DEFAULT).eval().cuda()
+model = vit_b_16(weights=ViT_B_16_Weights.DEFAULT).eval().cuda()
 
 # Quantize in-place — one line!
-quantize_(model, int8_weight_only())
+quantize_(model, Int8WeightOnlyConfig())
 
-# That's it. Model is now quantized.
 x = torch.randn(1, 3, 224, 224).cuda()
 with torch.no_grad():
-    out = model(x)    # runs with int8 weights, ~2x smaller, faster matmuls
+    out = model(x)    # the nn.Linear layers now hold int8 weights
 ```
 
-> 🔥 **Pro Tip**: `int8_weight_only()` is the safest quantization — almost zero accuracy loss on most vision models. Start here, then try more aggressive options.
+> ⚠️ **Pitfall**: by default `quantize_` touches only `nn.Linear` layers. On a ResNet-50 that is the final classifier alone, and the file shrinks from 97.8 MB to 91.9 MB. For a CNN, use a tool that quantizes convolutions (PT2E quantization, TensorRT, OpenVINO); torchao is at its best on transformers.
 
 ## Weight-Only Quantization
 
 ```python
-from torchao.quantization import int8_weight_only, int4_weight_only
+from torchao.quantization import Int8WeightOnlyConfig, Int4WeightOnlyConfig
 
-# INT8 weight-only (best accuracy/speed tradeoff)
-quantize_(model, int8_weight_only())
-# Weights: float32 → int8 (4x smaller)
-# Activations: still float16/32
-# Accuracy: <0.1% degradation typically
+# INT8 weight-only: the safest scheme
+quantize_(model, Int8WeightOnlyConfig())
+# Weights: 1 byte each (4x smaller than float32, 2x smaller than bfloat16)
+# Activations: stay in the model's dtype, so the maths is not faster
 
-# INT4 weight-only (more aggressive, for LLMs and large models)
-quantize_(model, int4_weight_only(group_size=128))
-# Weights: float32 → int4 (8x smaller)
-# group_size=128: quantize in groups for better accuracy
-# group_size=32: even better accuracy, slightly slower
+# INT4 weight-only: for LLMs on a GPU, with the model in bfloat16
+quantize_(model, Int4WeightOnlyConfig(group_size=128))
+# Weights: half a byte each, plus a scale and zero-point per group
+# group_size=32: better accuracy, slightly larger and slower
 
-# Check model size reduction
+# Check the size on disk. Do not sum p.element_size() over the parameters:
+# a quantized tensor still reports the dtype it stands for, so nothing changes.
+import io
+
 def model_size_mb(model):
-    param_size = sum(p.nelement() * p.element_size() for p in model.parameters())
-    return param_size / 1024 / 1024
+    buffer = io.BytesIO()
+    torch.save(model.state_dict(), buffer)
+    return buffer.tell() / 1024**2
 
-print(f"Original: {model_size_mb(original_model):.1f} MB")   # ~97.5 MB
-print(f"INT8: {model_size_mb(int8_model):.1f} MB")           # ~24.4 MB
-print(f"INT4: {model_size_mb(int4_model):.1f} MB")           # ~12.2 MB
+print(f"Original: {model_size_mb(original_model):.1f} MB")   # ViT-B/16, float32: 330.3 MB
+print(f"INT8: {model_size_mb(int8_model):.1f} MB")           # 166.3 MB
 ```
+
+The ViT halves instead of shrinking 4×, because torchvision keeps the query, key and value projections inside `nn.MultiheadAttention` as plain parameters, which the default filter does not see. Models built from separate `nn.Linear` layers, as in `transformers`, get closer to the full ratio.
 
 ## Dynamic Quantization (Activations + Weights)
 
 ```python
-from torchao.quantization import int8_dynamic_activation_int8_weight
+from torchao.quantization import Int8DynamicActivationInt8WeightConfig
 
 # Both weights AND activations quantized
-quantize_(model, int8_dynamic_activation_int8_weight())
-# Per-token dynamic quantization of activations
-# Best for: models where memory bandwidth is bottleneck
-# Requires calibration-free — works out of the box
+quantize_(model, Int8DynamicActivationInt8WeightConfig())
+# Activation scales are computed at run time, so no calibration data is needed
+# Best for: compute-bound layers (large batches, CPUs with VNNI or AMX),
+# because the matrix multiply itself runs in INT8
 ```
 
 > ⚠️ **Pitfall**: Dynamic activation quantization is more aggressive than weight-only. Always validate accuracy on your specific task before deploying.
 
-## Autoquant — Let TorchAO Choose
+## A Different Scheme per Layer
 
 ```python
-from torchao.quantization import autoquant
+from torchao.quantization import FqnToConfig
 
-# Autoquant profiles your model and picks the best quantization per layer
-model = autoquant(model)
-
-# Run some representative inputs to trigger profiling
-for _ in range(10):
-    x = torch.randn(1, 3, 224, 224).cuda()
-    model(x)
-
-# After profiling, each layer uses optimal quantization:
-# - Some layers: int8 (safe)
-# - Some layers: int4 (aggressive but OK for that layer)
-# - Some layers: no quantization (too sensitive)
+# Keep the classifier in full precision, quantize every other linear layer
+quantize_(
+    model,
+    FqnToConfig({"heads.head": None, "_default": Int8WeightOnlyConfig()}),
+    filter_fn=None,
+)
 ```
 
-> 🔥 **Pro Tip**: `autoquant` is the easiest way to get maximum speedup with minimal accuracy loss. It handles the per-layer decision for you.
+> 🔥 **Pro Tip**: Start with one scheme everywhere, measure accuracy, then move the most sensitive layers (usually the first, the last and the output head) back to a higher precision.
 
-## Compile + Quantize (Maximum Speed)
+## Compile + Quantize
 
 ```python
 import torch
 
-# The magic combo: quantize THEN compile
-model = resnet50(weights=ResNet50_Weights.DEFAULT).eval().cuda()
-quantize_(model, int8_weight_only())
-model = torch.compile(model, mode='max-autotune')
+# Quantize THEN compile
+quantize_(model, Int8WeightOnlyConfig())
+model = torch.compile(model)
 
-# Warmup (compilation happens on first few runs)
+# Warmup (compilation happens on the first runs)
 for _ in range(3):
     with torch.no_grad():
         model(torch.randn(1, 3, 224, 224).cuda())
-
-# Now runs with fused INT8 kernels — maximum throughput
 ```
 
-> 🔥 **Pro Tip**: Always combine `quantize_` with `torch.compile`. The compiler can fuse dequantize + matmul into a single kernel, giving you the speed of quantized compute with no overhead.
+> 🔥 **Pro Tip**: Combine `quantize_` with `torch.compile`. Weight-only schemes have to turn the weights back into floats before multiplying, and the compiler can fuse that step into the matmul kernel. Uncompiled, a weight-only model is often slower than the original.
 
 ## Sparsity
 
 ```python
-from torchao.sparsity import sparsify_, semi_structured_sparsify
+from torchao.sparsity import sparsify_, apply_fake_sparsity
+from torchao.sparsity.sparse_api import SemiSparseWeightConfig
 
-# 2:4 structured sparsity (50% sparse, hardware-accelerated on A100+)
-sparsify_(model, semi_structured_sparsify())
+# 1. Prune: zero the 2 smallest of every 4 weights (this changes the model)
+apply_fake_sparsity(model)
 
-# This zeroes out 2 of every 4 weights in a structured pattern
-# NVIDIA Ampere+ GPUs have hardware support for 2:4 sparsity
-# Result: ~2x speedup on matmuls with minimal accuracy loss
+# 2. Fine-tune with the zeros held fixed, to recover the accuracy
 
-# Combine with quantization for maximum compression
-quantize_(model, int8_weight_only())
-sparsify_(model, semi_structured_sparsify())
-model = torch.compile(model)
+# 3. Switch the pruned layers to the 2:4 sparse kernels (CUDA only)
+sparsify_(model, SemiSparseWeightConfig())
 ```
+
+`sparsify_` does not prune: it expects weights that already have two zeros in every four and changes how they are stored and multiplied. NVIDIA tensor cores from Ampere on run such layers up to 2× faster in theory; the accuracy comes from the fine-tuning in step 2.
 
 ## Float8 Training (Transformer Engine style)
 
@@ -171,8 +164,8 @@ for batch in dataloader:
 
 # Benefits:
 # - ~2x faster matmuls on H100 GPUs
-# - Same convergence as BF16/FP16 training
-# - Automatic scaling factors per tensor
+# - Convergence close to BF16 training (compare the loss curves)
+# - Dynamic scaling factor per tensor
 ```
 
 ## Benchmarking
@@ -224,23 +217,21 @@ def filter_fn(module, fqn):
         return module.in_features >= 256 and module.out_features >= 256
     return False
 
-quantize_(model, int8_weight_only(), filter_fn=filter_fn)
+quantize_(model, Int8WeightOnlyConfig(), filter_fn=filter_fn)
 
-# --- Export quantized model to ONNX ---
-quantize_(model, int8_weight_only())
-model = torch.compile(model)
-
-# Export via torch.export
+# --- Export a quantized model with torch.export (do not compile it first) ---
+quantize_(model, Int8WeightOnlyConfig())
 with torch.no_grad():
     exported = torch.export.export(model, (torch.randn(1, 3, 224, 224).cuda(),))
 
 # --- Quantization-Aware Training (QAT) ---
-from torchao.quantization import int8_weight_only
+from torchao.quantization import Int4WeightOnlyConfig
+from torchao.quantization.qat import QATConfig
 
-# 1. Train normally first
-# 2. Fine-tune with fake quantization to recover accuracy
-quantize_(model, int8_weight_only())  # apply after training
-# or use QAT APIs for training-time quantization simulation
+base = Int4WeightOnlyConfig(group_size=32)
+quantize_(model, QATConfig(base, step="prepare"))   # insert fake quantization
+train(model)                                        # fine-tune as usual
+quantize_(model, QATConfig(base, step="convert"))   # real INT4 weights
 
 # --- Profile memory savings ---
 import torch
@@ -262,10 +253,11 @@ def profile_memory(model, input_shape=(32, 3, 224, 224)):
 |----------|-----------|-----|
 | Manual quantization code | `quantize_()` one-liner | Less error-prone |
 | Quantize without compile | `quantize_()` + `torch.compile()` | Missed kernel fusion |
-| INT4 on small models | INT8 for models < 1B params | INT4 needs scale |
+| INT4 as the first try | INT8 first, then INT4 with small groups | Small models lose more accuracy at INT4 |
 | Skip accuracy validation | Always benchmark before/after | Catch regressions |
-| Quantize during training | Quantize trained model (PTQ) | Simpler, usually sufficient |
-| Same quantization for all layers | `autoquant` per-layer | Better accuracy/speed |
+| QAT as the first step | Quantize the trained model (PTQ) | Simpler, usually sufficient |
+| Same quantization for all layers | `FqnToConfig` per layer | Sensitive layers keep their precision |
+| `quantize_` on a CNN | PT2E, TensorRT or OpenVINO | The default filter skips convolutions |
 
 ## References
 

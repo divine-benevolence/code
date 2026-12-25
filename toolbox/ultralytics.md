@@ -54,7 +54,7 @@ results = model.predict(
     iou=0.7,                  # NMS IoU threshold
     max_det=300,              # max detections per image
     classes=[0, 1, 2],        # filter specific classes (0=person, 1=bicycle, 2=car)
-    device='cuda:0',          # or 'cpu', '0,1' for multi-GPU
+    device='cuda:0',          # or 'cpu'
     save=True,                # save annotated images
     save_txt=True,            # save labels as .txt
 )
@@ -111,16 +111,15 @@ results = model.train(
     epochs=100,
     imgsz=640,
     batch=16,                 # batch size (-1 for auto)
-    device='0',               # GPU device
+    device='0',               # one GPU; '0,1' trains on two
     workers=8,
     patience=50,              # early stopping patience
     optimizer='AdamW',
-    lr0=0.01,                 # initial learning rate
+    lr0=0.001,                # initial learning rate (0.01 suits SGD, not AdamW)
     lrf=0.01,                 # final LR = lr0 * lrf
-    augment=True,
     mosaic=1.0,               # mosaic augmentation probability
     mixup=0.1,                # mixup augmentation probability
-    copy_paste=0.1,           # copy-paste augmentation
+    copy_paste=0.1,           # copy-paste augmentation (needs segmentation masks)
     close_mosaic=10,          # disable mosaic for last N epochs
     name='my_experiment',     # save to runs/detect/my_experiment/
     resume=False,             # resume from last.pt
@@ -141,7 +140,7 @@ model = YOLO('runs/detect/my_experiment/weights/last.pt')
 model.train(resume=True)
 ```
 
-> ⚠️ **Pitfall**: Your dataset YAML paths must be relative to the `path` field or absolute. Relative paths from the YAML file location are NOT supported — this is the #1 training error.
+> ⚠️ **Pitfall**: `train`, `val` and `test` are relative to the `path` field. A relative `path` is looked up in the current directory first and then in `datasets_dir` from `yolo settings`, not next to the YAML. Use an absolute `path`, or leave `path` out: then the YAML's own folder is the root.
 
 ## Validation
 
@@ -165,8 +164,8 @@ print(f"Precision: {metrics.box.mp:.4f}")
 print(f"Recall: {metrics.box.mr:.4f}")
 
 # Per-class metrics
-for i, name in enumerate(model.names.values()):
-    print(f"{name}: mAP50={metrics.box.maps[i]:.4f}")
+for i, c in enumerate(metrics.box.ap_class_index):     # only classes with ground truth
+    print(f"{model.names[c]}: AP50={metrics.box.ap50[i]:.4f}, AP50-95={metrics.box.ap[i]:.4f}")
 ```
 
 ## Export (ONNX, TensorRT, CoreML, etc.)
@@ -314,13 +313,13 @@ def detect_and_classify(image):
 # --- Callback-based training monitoring ---
 from ultralytics import YOLO
 
-def on_train_epoch_end(trainer):
-    """Custom callback — called after each epoch"""
+def on_fit_epoch_end(trainer):
+    """Custom callback — called after each epoch's validation"""
     metrics = trainer.metrics
     print(f"Epoch {trainer.epoch}: mAP50={metrics.get('metrics/mAP50(B)', 0):.4f}")
 
 model = YOLO('yolo11n.pt')
-model.add_callback('on_train_epoch_end', on_train_epoch_end)
+model.add_callback('on_fit_epoch_end', on_fit_epoch_end)
 model.train(data='coco128.yaml', epochs=10)
 ```
 
